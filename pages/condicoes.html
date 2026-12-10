@@ -1,0 +1,1302 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Conheça condições ginecológicas, suas características, manifestações e formas de investigação por meio de informação científica.">
+
+  <meta name="theme-color" content="#202B50">
+
+  <title>Condições ginecológicas | ARTEMIS</title>
+
+  <link rel="icon" href="../assets/logo/artemis.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+
+  <style>
+    /* =====================================
+       CONDIÇÕES GINECOLÓGICAS — ARTEMIS
+    ===================================== */
+
+    .condicoes-page {
+      --condicao-fundo: #F4F0F7;
+      --condicao-lavanda: #9276B8;
+      --condicao-texto: #34364A;
+    }
+
+    .condicoes-page section {
+      scroll-margin-top: 100px;
+    }
+
+    .condicoes-intro {
+      margin-bottom: 38px;
+    }
+
+    .condicoes-etiqueta {
+      display: inline-block;
+      color: var(--lavanda);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .condicoes-titulo {
+      font-family: var(--fonte-editorial);
+      color: var(--azul-profundo);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .condicoes-texto {
+      color: var(--texto-suave);
+      line-height: 1.85;
+      max-width: 760px;
+    }
+
+    /* DESTAQUE */
+
+    .condicoes-destaque {
+      background: var(--azul-profundo);
+      color: white;
+      border-radius: 18px;
+      padding: 32px;
+      margin: 35px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .condicoes-destaque::after {
+      content: "✳";
+      position: absolute;
+      right: 25px;
+      top: 5px;
+      font-size: 6rem;
+      color: rgba(255,255,255,.08);
+    }
+
+    .condicoes-destaque h2 {
+      color: white;
+      font-family: var(--fonte-editorial);
+      font-size: 2rem;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .condicoes-destaque p {
+      color: rgba(255,255,255,.83);
+      line-height: 1.8;
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PESQUISA E FILTROS */
+
+    .condicoes-controles {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 15px;
+      padding: 23px;
+      margin-bottom: 25px;
+    }
+
+    .condicoes-controles label {
+      display: block;
+      color: var(--azul-profundo);
+      font-size: .83rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .condicoes-controles input,
+    .condicoes-controles select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--borda);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--texto);
+      background: #fff;
+      font: inherit;
+      outline: none;
+    }
+
+    .condicoes-controles input:focus,
+    .condicoes-controles select:focus {
+      border-color: var(--lavanda);
+      box-shadow: 0 0 0 3px rgba(146,118,184,.14);
+    }
+
+    .condicoes-controles-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+
+    .condicoes-resultado {
+      color: var(--texto-suave);
+      font-size: .83rem;
+      margin-top: 15px;
+    }
+
+    /* CARTÕES */
+
+    .condicoes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .condicao-card {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .condicao-card:hover {
+      transform: translateY(-4px);
+      border-color: #C7B4D9;
+      box-shadow: 0 12px 28px rgba(32,43,80,.07);
+    }
+
+    .condicao-card[hidden] {
+      display: none;
+    }
+
+    .condicao-card-topo {
+      padding: 21px 21px 12px;
+    }
+
+    .condicao-numero {
+      display: block;
+      color: var(--lavanda);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      margin-bottom: 12px;
+    }
+
+    .condicao-categoria {
+      display: inline-block;
+      background: #F0EAF5;
+      color: #695482;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .condicao-card h3 {
+      color: var(--azul-profundo);
+      font-family: var(--fonte-editorial);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .condicao-resumo {
+      color: var(--texto-suave);
+      font-size: .87rem;
+      line-height: 1.7;
+    }
+
+    .condicao-card details {
+      border-top: 1px solid var(--borda);
+      margin-top: 8px;
+    }
+
+    .condicao-card summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 21px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--azul-profundo);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .condicao-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .condicao-card summary::after {
+      content: "+";
+      color: var(--lavanda);
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .condicao-card details[open] summary::after {
+      content: "−";
+    }
+
+    .condicao-detalhes {
+      padding: 0 21px 20px;
+      color: var(--texto-suave);
+      font-size: .86rem;
+      line-height: 1.8;
+    }
+
+    .condicao-detalhes strong {
+      color: var(--azul-profundo);
+    }
+
+    .condicao-link {
+      display: inline-block;
+      color: var(--azul-profundo);
+      font-weight: 700;
+      font-size: .83rem;
+      text-decoration: none;
+      margin-top: 13px;
+      border-bottom: 1px solid var(--lavanda);
+      padding-bottom: 3px;
+    }
+
+    .condicao-link:hover {
+      color: var(--lavanda);
+    }
+
+    /* AVISO */
+
+    .condicoes-aviso {
+      background: #F2EDF7;
+      border: 1px solid #DED2E9;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 45px 0;
+    }
+
+    .condicoes-aviso h2 {
+      font-family: var(--fonte-editorial);
+      color: var(--azul-profundo);
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .condicoes-aviso p {
+      color: var(--texto-suave);
+      line-height: 1.8;
+    }
+
+    /* SEM RESULTADOS */
+
+    .condicoes-vazio {
+      display: none;
+      background: white;
+      border: 1px dashed #C7B4D9;
+      border-radius: 14px;
+      padding: 30px;
+      text-align: center;
+      color: var(--texto-suave);
+      margin-top: 20px;
+    }
+
+    .condicoes-vazio.visivel {
+      display: block;
+    }
+
+    /* REFERÊNCIAS */
+
+    .condicoes-referencias {
+      margin-top: 60px;
+    }
+
+    .condicoes-referencias a {
+      color: var(--azul-claro);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .condicoes-referencias li {
+      margin-bottom: 13px;
+      line-height: 1.7;
+    }
+
+    .condicoes-final {
+      background: var(--azul-profundo);
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin-top: 60px;
+    }
+
+    .condicoes-final h2 {
+      color: white;
+      font-family: var(--fonte-editorial);
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .condicoes-final p {
+      color: rgba(255,255,255,.82);
+      line-height: 1.8;
+    }
+
+    .condicoes-voltar {
+      display: inline-block;
+      color: var(--azul-profundo);
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 25px;
+    }
+
+    .condicoes-voltar:hover {
+      color: var(--lavanda);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 850px) {
+      .condicoes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .condicoes-grid,
+      .condicoes-controles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .condicoes-destaque,
+      .condicoes-final {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .condicao-card {
+        transition: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="44" height="44">
+        <span>ARTEMIS</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="saude-menstrual.html">Saúde menstrual</a>
+        <a href="condicoes.html" aria-current="page">Condições ginecológicas</a>
+        <a href="cuidados-prevencao.html">Cuidados e prevenção</a>
+        <a href="ciencia.html">Ciência</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo" class="condicoes-page">
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="page-hero">
+      <div class="container">
+
+        <p class="eyebrow">ARTEMIS · Conhecer. Compreender. Cuidar.</p>
+
+        <h1>Condições ginecológicas</h1>
+
+        <p>
+          Conhecimento para compreender condições que podem afetar
+          a saúde ginecológica. Informação científica, conscientização
+          e educação para ampliar o acesso ao conhecimento.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+
+        <div class="condicoes-intro">
+
+          <span class="condicoes-etiqueta">Ciência e conscientização</span>
+
+          <h2 class="condicoes-titulo">
+            Cada condição merece ser compreendida.
+          </h2>
+
+          <p class="condicoes-texto">
+            A saúde ginecológica envolve diferentes estruturas,
+            processos fisiológicos e condições de saúde. Conhecer
+            suas características é um passo importante para
+            reconhecer dúvidas, buscar informação confiável
+            e compreender a importância do acompanhamento profissional.
+          </p>
+
+        </div>
+
+        <!-- DESTAQUE -->
+
+        <section class="condicoes-destaque">
+
+          <span class="condicoes-etiqueta" style="color:#DCD2EA;">
+            ARTEMIS · Informação responsável
+          </span>
+
+          <h2>Informação não é diagnóstico.</h2>
+
+          <p>
+            Sintomas podem aparecer em diferentes condições e também
+            podem ter outras causas. Os conteúdos desta seção ajudam
+            a compreender temas de saúde, mas não substituem avaliação
+            individual, exames ou diagnóstico profissional.
+          </p>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <section id="catalogo">
+
+          <div class="condicoes-intro">
+
+            <span class="condicoes-etiqueta">Biblioteca de condições</span>
+
+            <h2 class="condicoes-titulo">Explore o catálogo</h2>
+
+            <p class="condicoes-texto">
+              Pesquise pelo nome ou selecione uma categoria para
+              encontrar os conteúdos disponíveis.
+            </p>
+
+          </div>
+
+          <!-- PESQUISA -->
+
+          <div class="condicoes-controles">
+
+            <div class="condicoes-controles-grid">
+
+              <div>
+                <label for="pesquisa-condicao">Pesquisar condição</label>
+                <input
+                  type="search"
+                  id="pesquisa-condicao"
+                  placeholder="Ex.: endometriose, SOP, miomas..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <div>
+                <label for="filtro-categoria">Filtrar por categoria</label>
+                <select id="filtro-categoria">
+                  <option value="todas">Todas as categorias</option>
+                  <option value="uterinas">Condições uterinas</option>
+                  <option value="ovarianas">Condições ovarianas e hormonais</option>
+                  <option value="menstruais">Condições relacionadas ao ciclo</option>
+                  <option value="infecciosas">Infecções e doenças virais</option>
+                  <option value="dolorosas">Condições relacionadas à dor</option>
+                  <option value="oncologicas">Condições oncológicas</option>
+                </select>
+              </div>
+
+            </div>
+
+            <p class="condicoes-resultado" id="resultado-condicoes" aria-live="polite">
+              12 condições no catálogo.
+            </p>
+
+          </div>
+
+          <!-- CARTÕES -->
+
+          <div class="condicoes-grid" id="lista-condicoes">
+
+            <!-- 01 ENDOMETRIOSE -->
+
+            <article class="condicao-card" data-categoria="uterinas dolorosas" data-nome="endometriose">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">01 / 12</span>
+
+                <span class="condicao-categoria">Condição ginecológica</span>
+
+                <h3>Endometriose</h3>
+
+                <p class="condicao-resumo">
+                  Condição caracterizada pela presença de tecido
+                  semelhante ao endométrio fora do útero.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> uma condição inflamatória
+                    crônica que pode afetar diferentes regiões da
+                    pelve e, em alguns casos, outros locais do organismo.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong> dor
+                    pélvica, cólicas intensas, dor durante relações
+                    sexuais e alterações intestinais ou urinárias
+                    relacionadas ao ciclo. Algumas pessoas não
+                    apresentam sintomas evidentes.
+                  </p>
+
+                  <a class="condicao-link" href="condicoes/endometriose.html">
+                    Acessar conteúdo sobre endometriose →
+                  </a>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 02 SOP -->
+
+            <article class="condicao-card" data-categoria="ovarianas menstruais" data-nome="sindrome dos ovarios policisticos sop">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">02 / 12</span>
+
+                <span class="condicao-categoria">Condição hormonal</span>
+
+                <h3>Síndrome dos Ovários Policísticos (SOP)</h3>
+
+                <p class="condicao-resumo">
+                  Condição endócrina associada a alterações
+                  hormonais e reprodutivas.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> uma condição complexa
+                    que pode envolver alterações na ovulação,
+                    sinais de excesso de andrógenos e características
+                    ovarianas observadas em exames.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    irregularidade menstrual, acne, aumento de
+                    pelos em determinadas regiões e alterações
+                    metabólicas.
+                  </p>
+
+                  <p>
+                    A apresentação varia entre pessoas. A presença
+                    de cistos nos ovários não é obrigatória para
+                    a condição.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 03 ADENOMIOSE -->
+
+            <article class="condicao-card" data-categoria="uterinas dolorosas" data-nome="adenomiose">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">03 / 12</span>
+
+                <span class="condicao-categoria">Condição uterina</span>
+
+                <h3>Adenomiose</h3>
+
+                <p class="condicao-resumo">
+                  Alteração caracterizada pela presença de tecido
+                  semelhante ao endométrio no músculo uterino.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> uma condição em que
+                    tecido semelhante ao endométrio está presente
+                    no miométrio, a camada muscular do útero.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    cólicas, sangramento menstrual intenso,
+                    dor pélvica e aumento do volume uterino.
+                  </p>
+
+                  <p>
+                    Algumas pessoas não apresentam sintomas.
+                    A investigação pode envolver avaliação clínica
+                    e exames de imagem.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 04 MIOMAS -->
+
+            <article class="condicao-card" data-categoria="uterinas" data-nome="miomas uterinos leiomiomas">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">04 / 12</span>
+
+                <span class="condicao-categoria">Condição uterina</span>
+
+                <h3>Miomas uterinos</h3>
+
+                <p class="condicao-resumo">
+                  Tumores benignos formados por tecido muscular
+                  e conjuntivo do útero.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que são:</strong> também chamados
+                    de leiomiomas, são formações benignas que
+                    podem variar em tamanho e localização.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    sangramento menstrual intenso, pressão pélvica,
+                    desconforto abdominal e, dependendo da localização,
+                    outros sintomas.
+                  </p>
+
+                  <p>
+                    Muitos miomas não provocam sintomas e podem
+                    ser identificados em exames de imagem.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 05 CISTOS -->
+
+            <article class="condicao-card" data-categoria="ovarianas" data-nome="cistos ovarianos cistos nos ovarios">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">05 / 12</span>
+
+                <span class="condicao-categoria">Condição ovariana</span>
+
+                <h3>Cistos ovarianos</h3>
+
+                <p class="condicao-resumo">
+                  Bolsas ou formações com conteúdo líquido ou
+                  semissólido que podem surgir nos ovários.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que são:</strong> formações ovarianas
+                    com diferentes características. Muitos cistos
+                    estão relacionados ao funcionamento normal
+                    dos ovários.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    frequentemente não apresentam sintomas.
+                    Em alguns casos, podem ocorrer dor pélvica,
+                    sensação de pressão ou alterações menstruais.
+                  </p>
+
+                  <p>
+                    A natureza da formação é avaliada considerando
+                    suas características clínicas e de imagem.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 06 SPM -->
+
+            <article class="condicao-card" data-categoria="menstruais" data-nome="sindrome pre menstrual spm">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">06 / 12</span>
+
+                <span class="condicao-categoria">Condição relacionada ao ciclo</span>
+
+                <h3>Síndrome Pré-Menstrual (SPM)</h3>
+
+                <p class="condicao-resumo">
+                  Conjunto de manifestações físicas e emocionais
+                  associadas ao período anterior à menstruação.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> um conjunto de sintomas
+                    que aparece na fase pré-menstrual e tende a
+                    melhorar após o início do sangramento.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    irritabilidade, alterações de humor, sensibilidade
+                    nas mamas, inchaço, cansaço e mudanças no sono.
+                  </p>
+
+                  <p>
+                    A intensidade e o impacto desses sintomas variam.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 07 TDPM -->
+
+            <article class="condicao-card" data-categoria="menstruais" data-nome="transtorno disfórico pre menstrual tdpm">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">07 / 12</span>
+
+                <span class="condicao-categoria">Condição relacionada ao ciclo</span>
+
+                <h3>Transtorno Disfórico Pré-Menstrual (TDPM)</h3>
+
+                <p class="condicao-resumo">
+                  Condição relacionada ao ciclo menstrual, com
+                  manifestações emocionais e físicas importantes.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> uma condição caracterizada
+                    por sintomas pré-menstruais intensos, especialmente
+                    emocionais, que podem causar prejuízo significativo
+                    na vida cotidiana.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    alterações intensas de humor, irritabilidade,
+                    ansiedade, dificuldade de concentração e sintomas
+                    físicos.
+                  </p>
+
+                  <p>
+                    A avaliação considera o padrão temporal dos sintomas
+                    e seu impacto funcional.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 08 INFECÇÕES -->
+
+            <article class="condicao-card" data-categoria="infecciosas" data-nome="infeccoes ginecologicas vaginais cervicais">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">08 / 12</span>
+
+                <span class="condicao-categoria">Infecções</span>
+
+                <h3>Infecções ginecológicas</h3>
+
+                <p class="condicao-resumo">
+                  Grupo de infecções que podem afetar a vagina,
+                  o colo do útero e outras estruturas.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer o grupo</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que são:</strong> processos infecciosos
+                    com diferentes agentes e formas de transmissão.
+                    Nem toda infecção ginecológica é uma infecção
+                    sexualmente transmissível.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    corrimento diferente do habitual, coceira,
+                    ardência, desconforto ou dor. Algumas infecções
+                    podem não apresentar sintomas.
+                  </p>
+
+                  <p>
+                    A investigação depende do local afetado e
+                    do agente envolvido.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 09 HPV -->
+
+            <article class="condicao-card" data-categoria="infecciosas oncologicas" data-nome="hpv papilomavirus humano">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">09 / 12</span>
+
+                <span class="condicao-categoria">Infecção viral</span>
+
+                <h3>HPV</h3>
+
+                <p class="condicao-resumo">
+                  Infecção causada pelo papilomavírus humano,
+                  que possui diferentes tipos.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> o HPV é um grupo
+                    de vírus. Alguns tipos podem causar verrugas,
+                    enquanto outros estão associados ao desenvolvimento
+                    de determinados cânceres.
+                  </p>
+
+                  <p>
+                    <strong>Manifestações:</strong> muitas infecções
+                    não apresentam sintomas e podem desaparecer
+                    espontaneamente. Outros tipos podem provocar
+                    alterações celulares.
+                  </p>
+
+                  <p>
+                    A vacinação e as estratégias de rastreamento
+                    recomendadas pelas autoridades de saúde são
+                    importantes na prevenção.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 10 CÂNCERES -->
+
+            <article class="condicao-card" data-categoria="oncologicas" data-nome="canceres ginecologicos colo do utero ovario endometrio vulva vagina">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">10 / 12</span>
+
+                <span class="condicao-categoria">Oncologia ginecológica</span>
+
+                <h3>Cânceres ginecológicos</h3>
+
+                <p class="condicao-resumo">
+                  Grupo de doenças malignas que podem atingir
+                  diferentes órgãos do sistema reprodutor.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer o grupo</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que são:</strong> doenças caracterizadas
+                    pelo crescimento descontrolado de células em
+                    estruturas como colo do útero, ovários, endométrio,
+                    vulva e vagina.
+                  </p>
+
+                  <p>
+                    <strong>Importante:</strong> cada tipo possui
+                    fatores associados, manifestações e métodos
+                    de investigação próprios.
+                  </p>
+
+                  <p>
+                    Alterações persistentes e sinais incomuns
+                    merecem avaliação profissional. Nem todos
+                    os cânceres ginecológicos possuem exames
+                    de rastreamento populacional.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 11 IOP -->
+
+            <article class="condicao-card" data-categoria="ovarianas menstruais" data-nome="insuficiencia ovariana prematura precoce iop">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">11 / 12</span>
+
+                <span class="condicao-categoria">Condição ovariana</span>
+
+                <h3>Insuficiência ovariana prematura</h3>
+
+                <p class="condicao-resumo">
+                  Condição caracterizada pela redução da função
+                  ovariana antes dos 40 anos.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> também chamada de
+                    insuficiência ovariana primária, envolve
+                    alterações na atividade dos ovários antes
+                    dos 40 anos.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    irregularidade ou ausência menstrual e
+                    manifestações relacionadas à redução
+                    dos níveis de estrogênio.
+                  </p>
+
+                  <p>
+                    Não é exatamente o mesmo que menopausa,
+                    e a função ovariana pode apresentar atividade
+                    intermitente.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+            <!-- 12 VULVODÍNIA -->
+
+            <article class="condicao-card" data-categoria="dolorosas" data-nome="vulvodinia dor vulvar">
+
+              <div class="condicao-card-topo">
+
+                <span class="condicao-numero">12 / 12</span>
+
+                <span class="condicao-categoria">Condição relacionada à dor</span>
+
+                <h3>Vulvodínia</h3>
+
+                <p class="condicao-resumo">
+                  Dor vulvar persistente ou recorrente sem uma
+                  causa identificável em exames habituais.
+                </p>
+
+              </div>
+
+              <details>
+                <summary>Conhecer a condição</summary>
+
+                <div class="condicao-detalhes">
+                  <p>
+                    <strong>O que é:</strong> uma condição de dor
+                    vulvar que persiste por pelo menos três meses
+                    e não possui uma causa específica identificável
+                    após avaliação adequada.
+                  </p>
+
+                  <p>
+                    <strong>Possíveis manifestações:</strong>
+                    ardência, sensação de irritação, sensibilidade
+                    ou dor espontânea ou provocada por contato.
+                  </p>
+
+                  <p>
+                    A avaliação profissional é importante para
+                    investigar outras possíveis causas de dor.
+                  </p>
+                </div>
+              </details>
+
+            </article>
+
+          </div>
+
+          <div class="condicoes-vazio" id="condicoes-vazio">
+            <h3>Nenhuma condição encontrada.</h3>
+            <p>
+              Experimente pesquisar por outro termo ou selecionar
+              uma categoria diferente.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- AVISO -->
+
+        <section class="condicoes-aviso">
+
+          <span class="condicoes-etiqueta">Responsabilidade e cuidado</span>
+
+          <h2>Informação não substitui investigação clínica.</h2>
+
+          <p>
+            Sintomas semelhantes podem estar presentes em diferentes
+            condições. A investigação depende da história clínica,
+            da avaliação profissional e, quando necessário,
+            de exames complementares.
+          </p>
+
+          <p>
+            A ausência de sintomas também não exclui necessariamente
+            uma condição. Não utilize este catálogo para realizar
+            autodiagnóstico.
+          </p>
+
+        </section>
+
+        <!-- REFERÊNCIAS -->
+
+        <section class="condicoes-referencias">
+
+          <span class="condicoes-etiqueta">Pesquisa e aprofundamento</span>
+
+          <h2 class="condicoes-titulo">Fontes científicas</h2>
+
+          <p class="condicoes-texto">
+            Para aprofundar os temas, consulte instituições,
+            bases de dados e organizações científicas:
+          </p>
+
+          <div class="condicao-card" style="padding:25px; margin-top:22px;">
+
+            <ul class="saude-lista">
+
+              <li>
+                <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+                  Organização Mundial da Saúde (OMS)
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener noreferrer">
+                  Ministério da Saúde do Brasil
+                </a>
+              </li>
+
+              <li>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+                  PubMed — Base de dados de literatura biomédica
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.scielo.br/" target="_blank" rel="noopener noreferrer">
+                  SciELO — Biblioteca científica eletrônica
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.acog.org/" target="_blank" rel="noopener noreferrer">
+                  American College of Obstetricians and Gynecologists
+                </a>
+              </li>
+
+            </ul>
+
+            <p>
+              <strong>Atualização editorial:</strong> dezembro de 2026.
+            </p>
+
+            <p class="condicoes-texto">
+              As descrições são introdutórias. Os conteúdos individuais
+              deverão apresentar referências específicas, data de
+              atualização e revisão científica antes da publicação.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- ENCERRAMENTO -->
+
+        <section class="condicoes-final">
+
+          <span class="condicoes-etiqueta" style="color:#DCD2EA;">
+            ARTEMIS · Conhecimento e conscientização
+          </span>
+
+          <h2>Compreender também é cuidar.</h2>
+
+          <p>
+            Ampliar o conhecimento sobre saúde ginecológica
+            é contribuir para uma sociedade mais informada,
+            consciente e preparada para conversar sobre saúde feminina.
+          </p>
+
+        </section>
+
+        <p>
+          <a class="condicoes-voltar" href="#conteudo">
+            ↑ Voltar ao início
+          </a>
+        </p>
+
+        <p>
+          <a href="../index.html">← Voltar para a página inicial</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <a class="brand brand-footer" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="36" height="36">
+        <span>ARTEMIS</span>
+      </a>
+
+      <p>Conhecer. Compreender. Cuidar.</p>
+
+      <small>
+        © <span id="current-year"></span> ARTEMIS. Projeto educativo independente.
+      </small>
+
+    </div>
+
+  </footer>
+
+  <!-- PESQUISA E FILTROS -->
+
+  <script>
+    const campoPesquisa = document.getElementById("pesquisa-condicao");
+    const filtroCategoria = document.getElementById("filtro-categoria");
+    const cartoes = document.querySelectorAll(".condicao-card[data-categoria]");
+    const resultado = document.getElementById("resultado-condicoes");
+    const mensagemVazia = document.getElementById("condicoes-vazio");
+
+    function normalizarTexto(texto) {
+      return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function filtrarCondicoes() {
+      const pesquisa = normalizarTexto(campoPesquisa.value.trim());
+      const categoria = filtroCategoria.value;
+
+      let quantidade = 0;
+
+      cartoes.forEach((cartao) => {
+        const nome = normalizarTexto(cartao.dataset.nome);
+        const texto = normalizarTexto(cartao.textContent);
+        const categorias = cartao.dataset.categoria.split(" ");
+
+        const correspondePesquisa =
+          !pesquisa || nome.includes(pesquisa) || texto.includes(pesquisa);
+
+        const correspondeCategoria =
+          categoria === "todas" || categorias.includes(categoria);
+
+        const mostrar = correspondePesquisa && correspondeCategoria;
+
+        cartao.hidden = !mostrar;
+
+        if (mostrar) {
+          quantidade++;
+        }
+      });
+
+      resultado.textContent =
+        quantidade === 1
+          ? "1 condição encontrada."
+          : `${quantidade} condições encontradas.`;
+
+      mensagemVazia.classList.toggle("visivel", quantidade === 0);
+    }
+
+    campoPesquisa.addEventListener("input", filtrarCondicoes);
+    filtroCategoria.addEventListener("change", filtrarCondicoes);
+  </script>
+
+</body>
+</html>

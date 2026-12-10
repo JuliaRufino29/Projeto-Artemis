@@ -1,0 +1,210 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1248 1248"
+     role="img"
+     aria-label="Símbolo institucional ARTEMIS">
+
+  <!-- DEGRADÊS -->
+  <defs>
+    <linearGradient id="lua" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8062B8"/>
+      <stop offset=".36" stop-color="#A47BD4"/>
+      <stop offset=".54" stop-color="#E9D8F3"/>
+      <stop offset=".76" stop-color="#A17AD4"/>
+      <stop offset="1" stop-color="#543099"/>
+    </linearGradient>
+
+    <linearGradient id="arco" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#20205C"/>
+      <stop offset=".55" stop-color="#9276B8"/>
+      <stop offset="1" stop-color="#30256E"/>
+    </linearGradient>
+
+    <linearGradient id="petala" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#A05BC7"/>
+      <stop offset="1" stop-color="#DCD2EA"/>
+    </linearGradient>
+
+    <linearGradient id="estrela" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#CEACE6"/>
+      <stop offset="1" stop-color="#503198"/>
+    </linearGradient>
+
+    <path id="brilho"
+          d="M0 -70
+             C10 -15 13 -10 65 0
+             C13 10 10 15 0 70
+             C-10 15 -13 10 -65 0
+             C-13 -10 -10 -15 0 -70Z"/>
+  </defs>
+
+  <!-- FUNDO TRANSPARENTE -->
+  <!-- Nenhum preenchimento de fundo -->
+
+  <!-- LUA CRESCENTE -->
+  <path fill="url(#lua)"
+        d="M785 158
+           C490 103 204 346 193 607
+           C180 879 391 1097 608 1106
+           C800 1112 971 1002 1057 853
+           C939 1011 764 1085 591 1057
+           C395 1025 293 859 299 625
+           C304 377 508 169 785 158Z"/>
+
+  <!-- ARCO -->
+  <path fill="url(#arco)"
+        d="M656 236
+           C552 320 700 416 761 485
+           C801 530 810 578 812 620
+           L844 620
+           L844 611
+           C877 541 789 452 713 389
+           C640 327 611 287 656 236Z
+
+           M817 651
+           L843 651
+           C840 669 860 675 857 699
+           C852 765 799 826 805 880
+           C779 810 831 746 822 700
+           L814 675Z"/>
+
+  <!-- CORDA DO ARCO -->
+  <path d="M666 383
+           Q773 484 812 620
+           M704 653
+           Q688 766 805 880"
+        fill="none"
+        stroke="#B897DB"
+        stroke-width="4"/>
+
+  <!-- LETRA A ESTILIZADA -->
+  <g fill="#090B50">
+
+    <path d="M606 320
+             L724 620
+             L691 620
+             L606 398
+             L521 620
+             L490 620Z"/>
+
+    <!-- Curva inferior esquerda -->
+    <path d="M480 650
+             L515 659
+             C484 744 455 855 387 916
+             C343 957 276 950 255 908
+             C231 862 267 802 310 789
+             C348 774 378 790 385 826
+             C369 794 344 789 317 800
+             C278 815 260 865 286 902
+             C311 939 363 927 390 889
+             C427 838 453 728 480 650Z"/>
+
+    <!-- Curva inferior direita -->
+    <path d="M702 651
+             L736 651
+             L805 849
+             C838 945 890 945 938 882
+             C914 945 854 965 815 911
+             C776 858 738 742 702 651Z"/>
+
+    <!-- Traço diagonal -->
+    <path d="M463 650
+             C570 657 724 751 815 900
+             C699 766 583 692 463 650Z"/>
+
+    <!-- FLECHA -->
+    <path d="M301 600
+             H335
+             L373 629
+             H389
+             L349 600
+             H381
+             L418 629
+             H887
+             L873 600
+             L948 635
+             L873 670
+             L887 641
+             H414
+             L382 667
+             H349
+             L381 641
+             H367
+             L335 667
+             H301
+             L339 635Z"/>
+  </g>
+
+  <!-- DETALHE INTERNO DO A -->
+  <path d="M606 399
+           L617 430
+           L606 493
+           L598 430Z"
+        fill="#C8A5E6"/>
+
+  <!-- ESTRELAS -->
+  <g fill="url(#estrela)">
+
+    <use href="#brilho"
+         transform="translate(853 217)"/>
+
+    <use href="#brilho"
+         transform="translate(765 300) scale(.54 .59)"/>
+
+    <use href="#brilho"
+         transform="translate(860 417) scale(.36 .4)"/>
+
+    <use href="#brilho"
+         transform="translate(609 804) scale(.67 .79)"/>
+
+  </g>
+
+  <!-- ESTRELA CENTRAL AZUL -->
+  <use href="#brilho"
+       fill="#090B50"
+       transform="translate(607 560) scale(.66 .76)"/>
+
+  <!-- FLOR DE LÓTUS -->
+  <g fill="url(#petala)">
+
+    <!-- Pétala superior esquerda -->
+    <path d="M607 1005
+             C596 918 555 923 520 884
+             C494 858 488 851 488 830
+             C553 830 603 883 607 1005Z"/>
+
+    <!-- Pétala superior direita -->
+    <path d="M609 1005
+             C620 918 661 923 696 884
+             C722 858 728 851 728 830
+             C663 830 613 883 609 1005Z"/>
+
+    <!-- Pétala inferior esquerda -->
+    <path d="M598 1012
+             C522 921 467 933 389 942
+             C455 993 489 1023 598 1012
+             C530 981 487 963 440 960
+             C490 935 548 957 598 1012Z"/>
+
+    <!-- Pétala inferior direita -->
+    <path d="M618 1012
+             C694 921 749 933 827 942
+             C761 993 727 1023 618 1012
+             C686 981 729 963 776 960
+             C726 935 668 957 618 1012Z"/>
+  </g>
+
+  <!-- DETALHES DAS PÉTALAS -->
+  <g fill="#DCD2EA">
+
+    <path d="M607 983
+             Q556 924 520 865
+             Q585 881 607 983Z"/>
+
+    <path d="M609 983
+             Q660 924 696 865
+             Q631 881 609 983Z"/>
+
+  </g>
+
+</svg>

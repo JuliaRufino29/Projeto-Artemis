@@ -1,0 +1,15 @@
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configurações locais
+.vscode/
+
+# Arquivos temporários
+*.log
+*.tmp
+
+# Cópias de segurança
+ARTEMIS_BACKUP/

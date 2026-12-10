@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Conheça práticas de cuidado, prevenção e promoção da saúde feminina com informações educativas e científicas.">
+  <meta name="theme-color" content="#202B50">
+
+  <title>Cuidados e prevenção | ARTEMIS</title>
+
+  <link rel="icon" href="../assets/logo/artemis.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+
+  <style>
+    .care-page {
+      --care-border: var(--borda, #E8E2EC);
+      --care-muted: var(--texto-suave, #77758A);
+      padding-bottom: 70px;
+    }
+
+    .care-intro {
+      max-width: 760px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .care-intro h2 {
+      font-family: var(--fonte-editorial, Georgia, serif);
+      color: var(--azul-profundo, #202B50);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .care-intro p {
+      line-height: 1.9;
+      color: var(--care-muted);
+    }
+
+    .care-highlight {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 35px;
+      align-items: center;
+      padding: 38px;
+      margin-bottom: 55px;
+      background: var(--lilas, #DCD2EA);
+      border-radius: 20px;
+    }
+
+    .care-highlight h2 {
+      font-family: var(--fonte-editorial, Georgia, serif);
+      color: var(--azul-profundo, #202B50);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .care-highlight p {
+      line-height: 1.8;
+    }
+
+    .care-highlight-art {
+      min-height: 170px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      text-align: center;
+      border-left: 1px solid rgba(32, 43, 80, 0.2);
+      padding: 20px;
+    }
+
+    .care-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .care-search {
+      flex: 1 1 260px;
+      min-height: 48px;
+      border: 1px solid var(--care-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--branco, #FFFFFF);
+      color: var(--texto, #34364A);
+      font: inherit;
+    }
+
+    .care-search:focus,
+    .care-filter:focus {
+      outline: 2px solid var(--lavanda, #9276B8);
+      outline-offset: 3px;
+    }
+
+    .care-filter {
+      min-height: 48px;
+      min-width: 200px;
+      border: 1px solid var(--care-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--branco, #FFFFFF);
+      color: var(--texto, #34364A);
+      font: inherit;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .care-card {
+      background: var(--branco, #FFFFFF);
+      border: 1px solid var(--care-border);
+      border-radius: 15px;
+      padding: 25px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .care-card:hover {
+      border-color: var(--lavanda, #9276B8);
+      transform: translateY(-3px);
+    }
+
+    .care-card[hidden] {
+      display: none;
+    }
+
+    .care-number {
+      display: inline-block;
+      color: var(--lavanda, #9276B8);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .care-card h3 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .care-card > p {
+      color: var(--care-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .care-card details {
+      border-top: 1px solid var(--care-border);
+      padding-top: 15px;
+    }
+
+    .care-card summary {
+      color: var(--azul-profundo, #202B50);
+      cursor: pointer;
+      font-weight: 700;
+      list-style-position: inside;
+    }
+
+    .care-card details p,
+    .care-card details li {
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .care-card details ul {
+      padding-left: 22px;
+    }
+
+    .care-card details strong {
+      color: var(--azul-profundo, #202B50);
+    }
+
+    .care-empty {
+      display: none;
+      padding: 30px;
+      text-align: center;
+      background: var(--lilas, #DCD2EA);
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+
+    .care-empty.visible {
+      display: block;
+    }
+
+    .care-info-section {
+      margin-top: 65px;
+    }
+
+    .care-info-section > h2 {
+      font-family: var(--fonte-editorial, Georgia, serif);
+      color: var(--azul-profundo, #202B50);
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .care-info-section > p {
+      color: var(--care-muted);
+      line-height: 1.8;
+      max-width: 780px;
+      margin-bottom: 25px;
+    }
+
+    .care-concepts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .care-concept {
+      padding: 24px;
+      background: var(--marfim, #FAF8F3);
+      border-radius: 14px;
+      border: 1px solid var(--care-border);
+    }
+
+    .care-concept h3 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .care-concept p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--care-muted);
+    }
+
+    .care-alert {
+      margin-top: 55px;
+      padding: 30px;
+      border-left: 4px solid var(--lavanda, #9276B8);
+      background: var(--marfim, #FAF8F3);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .care-alert h2 {
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.8rem;
+      color: var(--azul-profundo, #202B50);
+      margin-bottom: 10px;
+    }
+
+    .care-alert p {
+      line-height: 1.8;
+    }
+
+    .care-references {
+      margin-top: 45px;
+      padding-top: 25px;
+      border-top: 1px solid var(--care-border);
+    }
+
+    .care-references h2 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .care-references ul {
+      padding-left: 22px;
+      line-height: 2;
+    }
+
+    .care-references a {
+      color: var(--azul-claro, #35446D);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .care-updated {
+      color: var(--care-muted);
+      font-size: 0.85rem;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 760px) {
+      .care-highlight {
+        grid-template-columns: 1fr;
+        padding: 25px;
+      }
+
+      .care-highlight-art {
+        border-left: 0;
+        border-top: 1px solid rgba(32, 43, 80, 0.2);
+      }
+
+      .care-grid,
+      .care-concepts {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="44" height="44">
+        <span>ARTEMIS</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="saude-menstrual.html">Saúde menstrual</a>
+        <a href="condicoes.html">Condições ginecológicas</a>
+        <a href="cuidados-prevencao.html" aria-current="page">Cuidados e prevenção</a>
+        <a href="ciencia.html">Ciência</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo" class="care-page">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">ARTEMIS · Conhecer. Compreender. Cuidar.</p>
+        <h1>Cuidados e prevenção</h1>
+        <p>Informação, conscientização e conhecimento para compreender os cuidados com a saúde feminina.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+
+        <div class="care-intro">
+          <p class="eyebrow">Cuidado como conhecimento</p>
+          <h2>A prevenção começa com a informação.</h2>
+          <p>
+            Cuidar da saúde envolve conhecer o próprio corpo, compreender
+            fatores que influenciam o bem-estar e ter acesso a informações
+            confiáveis. A prevenção não se resume a exames: também envolve
+            educação, acompanhamento e atenção à saúde ao longo da vida.
+          </p>
+        </div>
+
+        <section class="care-highlight" aria-labelledby="care-highlight-title">
+          <div>
+            <p class="eyebrow">Uma perspectiva integral</p>
+            <h2 id="care-highlight-title">Saúde é mais do que ausência de doenças.</h2>
+            <p>
+              Aspectos físicos, emocionais, sociais e ambientais se relacionam
+              com a saúde. Por isso, o cuidado deve considerar a pessoa de
+              maneira integral, respeitando suas necessidades e diferentes
+              momentos da vida.
+            </p>
+          </div>
+
+          <div class="care-highlight-art" aria-hidden="true">
+            Conhecimento<br>é cuidado.
+          </div>
+        </section>
+
+        <section aria-labelledby="care-topics-title">
+
+          <div class="care-intro">
+            <p class="eyebrow">Explore os conteúdos</p>
+            <h2 id="care-topics-title">Temas de cuidado e prevenção</h2>
+            <p>
+              Explore os assuntos abaixo. Cada tema reúne informações
+              introdutórias e poderá receber conteúdos científicos mais
+              aprofundados nas próximas etapas da ARTEMIS.
+            </p>
+          </div>
+
+          <div class="care-tools">
+            <input
+              class="care-search"
+              type="search"
+              id="care-search"
+              placeholder="Pesquisar um assunto..."
+              aria-label="Pesquisar temas de cuidado e prevenção"
+            >
+
+            <select class="care-filter" id="care-filter" aria-label="Filtrar temas por categoria">
+              <option value="todos">Todas as categorias</option>
+              <option value="higiene">Higiene e autocuidado</option>
+              <option value="acompanhamento">Acompanhamento e prevenção</option>
+              <option value="protecao">Proteção e saúde sexual</option>
+              <option value="bem-estar">Bem-estar integral</option>
+              <option value="atencao">Atenção à saúde</option>
+            </select>
+          </div>
+
+          <div class="care-grid" id="care-grid">
+
+            <article class="care-card" data-categoria="higiene" data-termos="higiene íntima genital vulva vagina sabonete duchas">
+              <span class="care-number">01 · AUTOCUIDADO</span>
+              <h3>Higiene íntima</h3>
+              <p>Conheça aspectos da higiene genital e compreenda a importância de respeitar o equilíbrio natural da região íntima.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  A região genital possui características próprias e mecanismos
+                  naturais de proteção. A higiene deve ser suave, sem práticas
+                  excessivas ou produtos desnecessários.
+                </p>
+                <ul>
+                  <li>A higiene da vulva não é a mesma coisa que a limpeza interna da vagina.</li>
+                  <li>Duchas vaginais não são necessárias e podem alterar o equilíbrio natural da região.</li>
+                  <li>Irritação, coceira, dor ou alterações persistentes merecem avaliação profissional.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="acompanhamento" data-termos="consultas ginecologista acompanhamento profissional saúde rotina">
+              <span class="care-number">02 · ACOMPANHAMENTO</span>
+              <h3>Consultas e acompanhamento</h3>
+              <p>Entenda o papel do acompanhamento profissional na promoção da saúde e na investigação de possíveis alterações.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  Consultas de saúde permitem conversar sobre dúvidas,
+                  histórico de saúde, desenvolvimento, sintomas e necessidades
+                  individuais. O acompanhamento deve ser adequado à idade e
+                  ao contexto de cada pessoa.
+                </p>
+                <ul>
+                  <li>Levar dúvidas e informações sobre alterações percebidas.</li>
+                  <li>Conversar sobre histórico pessoal e familiar relevante.</li>
+                  <li>Receber orientações individualizadas de profissionais habilitados.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="acompanhamento" data-termos="exames preventivos rastreamento papanicolau citologia colo útero">
+              <span class="care-number">03 · RASTREAMENTO</span>
+              <h3>Exames preventivos</h3>
+              <p>Descubra a diferença entre exames de rastreamento, investigação de sintomas e acompanhamento clínico.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  Exames preventivos e de rastreamento são utilizados em
+                  situações específicas para identificar alterações ou
+                  condições em determinados grupos. A indicação depende
+                  da idade, do histórico e das recomendações de saúde vigentes.
+                </p>
+                <ul>
+                  <li>Nem todo exame é indicado para todas as pessoas.</li>
+                  <li>Rastreamento não é a mesma coisa que diagnóstico.</li>
+                  <li>O exame adequado e o momento de realizá-lo devem seguir orientações oficiais.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="protecao" data-termos="vacinação vacina hpv hepatite proteção imunização">
+              <span class="care-number">04 · PROTEÇÃO</span>
+              <h3>Vacinação</h3>
+              <p>Conheça a importância da imunização na prevenção de determinadas infecções e doenças.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  A vacinação é uma importante estratégia de saúde pública.
+                  Algumas vacinas protegem contra agentes relacionados a
+                  doenças que também afetam a saúde ginecológica.
+                </p>
+                <ul>
+                  <li>A vacina contra o HPV ajuda a prevenir infecções por tipos do vírus associados a diferentes doenças.</li>
+                  <li>A vacinação contra a hepatite B também integra estratégias de prevenção.</li>
+                  <li>O calendário vacinal deve seguir as recomendações do Programa Nacional de Imunizações.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="protecao" data-termos="infecções ist infecções sexualmente transmissíveis prevenção preservativo testes">
+              <span class="care-number">05 · PREVENÇÃO</span>
+              <h3>Prevenção de infecções</h3>
+              <p>Informações sobre infecções, formas de prevenção, vacinação e importância do acesso à orientação em saúde.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  As infecções sexualmente transmissíveis (ISTs) podem ser
+                  causadas por vírus, bactérias e outros microrganismos.
+                  Algumas podem não apresentar sinais perceptíveis.
+                </p>
+                <ul>
+                  <li>Preservativos reduzem o risco de diversas ISTs, embora não ofereçam proteção absoluta contra todas elas.</li>
+                  <li>Testagem e acompanhamento profissional podem ser importantes conforme cada situação.</li>
+                  <li>Vacinas disponíveis também fazem parte da prevenção de algumas infecções.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="protecao" data-termos="saúde sexual reprodutiva direitos educação corpo consentimento">
+              <span class="care-number">06 · EDUCAÇÃO</span>
+              <h3>Saúde sexual e reprodutiva</h3>
+              <p>Compreenda a relação entre informação, autonomia, direitos, respeito e acesso aos serviços de saúde.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  A saúde sexual e reprodutiva envolve aspectos físicos,
+                  emocionais e sociais. Educação e informação confiável
+                  contribuem para decisões conscientes e relações baseadas
+                  no respeito.
+                </p>
+                <ul>
+                  <li>Conhecimento sobre o corpo e seu funcionamento.</li>
+                  <li>Respeito aos limites, à autonomia e ao consentimento.</li>
+                  <li>Acesso a informações e serviços de saúde adequados.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="bem-estar" data-termos="alimentação sono atividade física exercício saúde metabolismo bem estar">
+              <span class="care-number">07 · ESTILO DE VIDA</span>
+              <h3>Alimentação, sono e atividade física</h3>
+              <p>Entenda como hábitos cotidianos podem se relacionar com o funcionamento do organismo e o bem-estar.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  Alimentação variada, sono adequado e movimento corporal
+                  podem contribuir para diferentes aspectos da saúde.
+                  Essas dimensões interagem com o funcionamento do organismo,
+                  mas não substituem acompanhamento profissional.
+                </p>
+                <ul>
+                  <li>O sono participa de processos de recuperação e regulação do organismo.</li>
+                  <li>A alimentação fornece nutrientes necessários ao funcionamento corporal.</li>
+                  <li>A atividade física pode beneficiar a saúde física e emocional.</li>
+                </ul>
+                <p>
+                  Não existe uma rotina única adequada a todas as pessoas.
+                  As necessidades variam conforme idade, contexto e condições
+                  individuais.
+                </p>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="bem-estar" data-termos="saúde mental emocional ansiedade estresse bem estar psicológico">
+              <span class="care-number">08 · SAÚDE INTEGRAL</span>
+              <h3>Saúde mental e emocional</h3>
+              <p>Explore a relação entre saúde emocional, qualidade de vida e cuidado integral.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  Saúde mental e saúde física estão relacionadas. Mudanças
+                  hormonais, experiências pessoais, condições de saúde e
+                  fatores sociais podem influenciar o bem-estar emocional.
+                </p>
+                <ul>
+                  <li>Reconhecer sentimentos e mudanças persistentes.</li>
+                  <li>Buscar apoio quando dificuldades emocionais interferirem na vida cotidiana.</li>
+                  <li>Compreender que saúde mental também faz parte do cuidado em saúde.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="atencao" data-termos="sinais alerta sintomas dor sangramento coceira alterações avaliação">
+              <span class="care-number">09 · ATENÇÃO</span>
+              <h3>Sinais que merecem atenção</h3>
+              <p>Aprenda a reconhecer alterações persistentes que podem justificar uma avaliação profissional.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  O organismo pode apresentar mudanças ao longo da vida.
+                  Algumas alterações merecem atenção, principalmente quando
+                  são intensas, persistentes, recorrentes ou diferentes do
+                  padrão habitual da pessoa.
+                </p>
+                <ul>
+                  <li>Dor pélvica ou cólicas que interferem nas atividades cotidianas.</li>
+                  <li>Sangramentos inesperados ou alterações persistentes no ciclo menstrual.</li>
+                  <li>Coceira, irritação, dor ou alterações incomuns na região genital.</li>
+                  <li>Desconfortos ou mudanças que gerem preocupação.</li>
+                </ul>
+                <p>
+                  Esses sinais não determinam, por si só, a existência de
+                  uma doença. A avaliação profissional é necessária para
+                  compreender suas possíveis causas.
+                </p>
+              </details>
+            </article>
+
+            <article class="care-card" data-categoria="atencao" data-termos="diagnóstico precoce prevenção investigação tratamento acompanhamento">
+              <span class="care-number">10 · INFORMAÇÃO</span>
+              <h3>Prevenção e diagnóstico precoce</h3>
+              <p>Entenda como educação, acompanhamento e investigação podem contribuir para o cuidado em saúde.</p>
+
+              <details>
+                <summary>Explorar este tema</summary>
+                <p>
+                  A prevenção busca reduzir riscos e evitar determinadas
+                  condições. Já o diagnóstico precoce procura identificar
+                  uma doença em estágio inicial, quando isso é possível
+                  e recomendado.
+                </p>
+                <ul>
+                  <li>Conhecer fatores de risco não significa prever individualmente uma doença.</li>
+                  <li>Nem todas as condições possuem métodos de rastreamento.</li>
+                  <li>Investigar sintomas e alterações é diferente de realizar rastreamento em pessoas sem sintomas.</li>
+                </ul>
+              </details>
+            </article>
+
+          </div>
+
+          <div class="care-empty" id="care-empty" role="status" aria-live="polite">
+            Nenhum tema encontrado. Experimente outro termo ou categoria.
+          </div>
+
+        </section>
+
+        <section class="care-info-section">
+          <p class="eyebrow">Compreendendo os conceitos</p>
+          <h2>Prevenção, rastreamento e diagnóstico: qual é a diferença?</h2>
+          <p>
+            Os três conceitos estão relacionados ao cuidado em saúde,
+            mas representam processos diferentes. Compreender essas
+            diferenças ajuda a interpretar informações médicas com mais
+            clareza.
+          </p>
+
+          <div class="care-concepts">
+
+            <article class="care-concept">
+              <h3>Prevenção</h3>
+              <p>
+                Conjunto de medidas destinadas a reduzir riscos, evitar
+                determinadas doenças e promover melhores condições de saúde.
+              </p>
+            </article>
+
+            <article class="care-concept">
+              <h3>Rastreamento</h3>
+              <p>
+                Aplicação de testes em pessoas sem sintomas, pertencentes
+                a grupos para os quais existe recomendação de rastreamento.
+              </p>
+            </article>
+
+            <article class="care-concept">
+              <h3>Diagnóstico</h3>
+              <p>
+                Processo de investigação realizado por profissionais de
+                saúde para identificar ou descartar uma condição.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        <section class="care-alert">
+          <p class="eyebrow">Responsabilidade e informação</p>
+          <h2>Informação não substitui acompanhamento profissional.</h2>
+          <p>
+            Os conteúdos da ARTEMIS possuem finalidade educativa e
+            informativa. Eles não oferecem diagnósticos, não substituem
+            consultas e não devem ser utilizados isoladamente para tomar
+            decisões sobre saúde. Em caso de sintomas, dúvidas ou
+            preocupações, procure orientação de um profissional habilitado.
+          </p>
+        </section>
+
+        <section class="care-references">
+          <p class="eyebrow">Fontes de consulta</p>
+          <h2>Instituições e referências científicas</h2>
+
+          <p>
+            A produção e a atualização dos conteúdos desta seção devem
+            considerar publicações científicas e recomendações de
+            instituições reconhecidas.
+          </p>
+
+          <ul>
+            <li>
+              <a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener noreferrer">
+                Ministério da Saúde — Brasil
+              </a>
+            </li>
+            <li>
+              <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+                Organização Mundial da Saúde (OMS)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.paho.org/pt" target="_blank" rel="noopener noreferrer">
+                Organização Pan-Americana da Saúde (OPAS)
+              </a>
+            </li>
+            <li>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+                PubMed — Literatura científica em saúde
+              </a>
+            </li>
+            <li>
+              <a href="https://www.scielo.br/" target="_blank" rel="noopener noreferrer">
+                SciELO — Biblioteca científica
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <p class="care-updated">
+          Estrutura editorial da seção · ARTEMIS · Dezembro de 2026.
+          Conteúdos em desenvolvimento e sujeitos a revisão científica.
+        </p>
+
+        <p style="margin-top: 35px;">
+          <a href="../index.html">← Voltar para a página inicial</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <a class="brand brand-footer" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="36" height="36">
+        <span>ARTEMIS</span>
+      </a>
+
+      <p>Conhecer. Compreender. Cuidar.</p>
+
+      <small>
+        © <span id="current-year"></span> ARTEMIS. Projeto educativo independente.
+      </small>
+
+    </div>
+  </footer>
+
+  <script>
+    const careSearch = document.getElementById("care-search");
+    const careFilter = document.getElementById("care-filter");
+    const careCards = document.querySelectorAll(".care-card[data-categoria]");
+    const careEmpty = document.getElementById("care-empty");
+
+    function filterCareCards() {
+      const searchTerm = careSearch.value
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+
+      const selectedCategory = careFilter.value;
+
+      let visibleCards = 0;
+
+      careCards.forEach((card) => {
+        const title = card.querySelector("h3").textContent.toLocaleLowerCase("pt-BR");
+        const description = card.querySelector("p").textContent.toLocaleLowerCase("pt-BR");
+        const terms = (card.dataset.termos || "").toLocaleLowerCase("pt-BR");
+        const category = card.dataset.categoria;
+
+        const matchesSearch =
+          title.includes(searchTerm) ||
+          description.includes(searchTerm) ||
+          terms.includes(searchTerm);
+
+        const matchesCategory =
+          selectedCategory === "todos" ||
+          category === selectedCategory;
+
+        const shouldShow = matchesSearch && matchesCategory;
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleCards++;
+        }
+      });
+
+      careEmpty.classList.toggle("visible", visibleCards === 0);
+    }
+
+    careSearch.addEventListener("input", filterCareCards);
+    careFilter.addEventListener("change", filterCareCards);
+  </script>
+
+</body>
+</html>

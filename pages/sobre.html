@@ -1,0 +1,1275 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Conheça a história, a inspiração, a missão e os compromissos da ARTEMIS, uma plataforma independente de educação em saúde feminina.">
+  <meta name="theme-color" content="#202B50">
+
+  <title>Sobre a ARTEMIS | ARTEMIS</title>
+
+  <link rel="icon" href="../assets/logo/artemis.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+
+  <style>
+  
+/* =====================================================
+   ARTEMIS — PÁGINA SOBRE
+   Identidade visual institucional e editorial
+   ===================================================== */
+
+
+/* -----------------------------------------------------
+   01. CONFIGURAÇÕES GERAIS
+   ----------------------------------------------------- */
+
+.about-page {
+  overflow: hidden;
+  background: var(--marfim, #FAF8F3);
+}
+
+.about-container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.about-eyebrow {
+  color: var(--lavanda, #9276B8);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.about-page h2,
+.about-page h3 {
+  color: var(--azul-profundo, #202B50);
+}
+
+.about-page h2 {
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.about-page p {
+  color: var(--texto, #34364A);
+  line-height: 1.85;
+}
+
+
+/* -----------------------------------------------------
+   02. BANNER PRINCIPAL — ÁRTEMIS
+   ----------------------------------------------------- */
+
+.about-hero {
+  position: relative;
+  min-height: 530px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #101A38;
+}
+
+.about-hero-background {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(12, 22, 49, .98) 0%,
+      rgba(12, 22, 49, .90) 30%,
+      rgba(12, 22, 49, .45) 58%,
+      rgba(12, 22, 49, .05) 100%
+    ),
+    url("../assets/images/artemis-hero.jpe");
+
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+.about-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.about-hero-text {
+  max-width: 600px;
+}
+
+.about-hero .about-eyebrow {
+  color: #DCD2EA;
+  font-size: .78rem;
+  letter-spacing: .12em;
+}
+
+.about-hero h1 {
+  max-width: 650px;
+  margin: 22px 0;
+  color: #FFFFFF;
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: clamp(3.5rem, 7vw, 5.8rem);
+  font-weight: 500;
+  line-height: .98;
+}
+
+.about-hero-copy {
+  max-width: 570px;
+  color: rgba(255,255,255,.88) !important;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+
+/* -----------------------------------------------------
+   03. MANIFESTO
+   ----------------------------------------------------- */
+
+.about-manifesto {
+  padding: 105px 20px;
+  text-align: center;
+  background: #FFFFFF;
+}
+
+.about-manifesto blockquote {
+  max-width: 850px;
+  margin: 25px auto;
+  color: var(--azul-profundo, #202B50);
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  line-height: 1.2;
+}
+
+.about-manifesto blockquote span {
+  color: var(--lavanda, #9276B8);
+  font-style: italic;
+}
+
+.about-manifesto p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--texto-suave, #77758A);
+}
+
+
+/* -----------------------------------------------------
+   04. ORIGEM E INSPIRAÇÃO
+   ----------------------------------------------------- */
+
+.about-origin {
+  padding: 105px 0;
+}
+
+.about-origin-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.origin-art {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #E8E0EF, #DCD2EA);
+}
+
+.origin-art::before,
+.origin-art::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(32,43,80,.22);
+  border-radius: 50%;
+}
+
+.origin-art::before {
+  width: 280px;
+  height: 280px;
+}
+
+.origin-art::after {
+  width: 220px;
+  height: 220px;
+}
+
+.origin-art-symbol {
+  position: relative;
+  z-index: 1;
+  color: var(--azul-profundo, #202B50);
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 9rem;
+  font-weight: 400;
+}
+
+.origin-art-label {
+  position: absolute;
+  bottom: 25px;
+  color: var(--azul-profundo, #202B50);
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.origin-text h2 {
+  margin: 15px 0 25px;
+}
+
+.origin-text p {
+  margin-bottom: 17px;
+}
+
+.origin-note {
+  margin-top: 28px;
+  padding: 20px 23px;
+  border-left: 3px solid var(--lavanda, #9276B8);
+  background: rgba(220,210,234,.35);
+}
+
+.origin-note p {
+  margin: 0;
+  font-size: .92rem;
+}
+
+
+/* -----------------------------------------------------
+   05. MISSÃO, VISÃO E PROPÓSITO
+   ----------------------------------------------------- */
+
+.about-purpose {
+  padding: 100px 0;
+  background: #FFFFFF;
+}
+
+.about-section-heading {
+  max-width: 690px;
+  margin-bottom: 55px;
+}
+
+.about-section-heading h2 {
+  margin: 14px 0;
+}
+
+.about-section-heading p {
+  color: var(--texto-suave, #77758A);
+}
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.purpose-card {
+  min-height: 285px;
+  padding: 35px 30px;
+  border: 1px solid var(--borda, #E8E2EC);
+  background: #FFFFFF;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.purpose-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(32,43,80,.07);
+}
+
+.purpose-number {
+  color: var(--lavanda, #9276B8);
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 2.4rem;
+}
+
+.purpose-card h3 {
+  margin: 18px 0 12px;
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.purpose-card p {
+  margin: 0;
+  color: var(--texto-suave, #77758A);
+  font-size: .92rem;
+}
+
+
+/* -----------------------------------------------------
+   06. VALORES
+   ----------------------------------------------------- */
+
+.about-values {
+  padding: 100px 0;
+}
+
+.values-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 75px;
+}
+
+.values-intro h2 {
+  margin: 15px 0 20px;
+}
+
+.values-list {
+  border-top: 1px solid var(--borda, #E8E2EC);
+}
+
+.value-item {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 18px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--borda, #E8E2EC);
+}
+
+.value-index {
+  color: var(--lavanda, #9276B8);
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 1.7rem;
+}
+
+.value-item h3 {
+  margin: 0 0 5px;
+  font-family: var(--fonte-interface, Arial, sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.value-item p {
+  margin: 0;
+  color: var(--texto-suave, #77758A);
+  font-size: .9rem;
+}
+
+
+/* -----------------------------------------------------
+   07. PILARES DA ARTEMIS
+   ----------------------------------------------------- */
+
+.about-pillars {
+  padding: 105px 0;
+  color: #FFFFFF;
+  background: var(--azul-profundo, #202B50);
+}
+
+.about-pillars h2 {
+  color: #FFFFFF;
+}
+
+.about-pillars .about-section-heading p {
+  color: rgba(255,255,255,.7);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.pillar-card {
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.25);
+}
+
+.pillar-symbol {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(220,210,234,.55);
+  border-radius: 50%;
+  color: #DCD2EA;
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 1.5rem;
+}
+
+.pillar-card h3 {
+  margin: 24px 0 12px;
+  color: #FFFFFF;
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.pillar-card p {
+  color: rgba(255,255,255,.72);
+  font-size: .93rem;
+}
+
+
+/* -----------------------------------------------------
+   08. METODOLOGIA
+   ----------------------------------------------------- */
+
+.about-method {
+  padding: 105px 0;
+  background: #FFFFFF;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.method-grid h2 {
+  margin: 14px 0 20px;
+}
+
+.method-steps {
+  display: grid;
+  gap: 0;
+}
+
+.method-step {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 17px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--borda, #E8E2EC);
+}
+
+.method-step:first-child {
+  border-top: 1px solid var(--borda, #E8E2EC);
+}
+
+.method-step span {
+  color: var(--lavanda, #9276B8);
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 1.8rem;
+}
+
+.method-step h3 {
+  margin: 0 0 6px;
+  font-size: .98rem;
+}
+
+.method-step p {
+  margin: 0;
+  color: var(--texto-suave, #77758A);
+  font-size: .88rem;
+}
+
+
+/* -----------------------------------------------------
+   09. RESPONSABILIDADE EDITORIAL
+   ----------------------------------------------------- */
+
+.about-responsibility {
+  padding: 100px 0;
+  background: #F0EBF4;
+}
+
+.responsibility-panel {
+  display: grid;
+  grid-template-columns: .65fr 1.35fr;
+  gap: 55px;
+  padding: 55px;
+  background: #FFFFFF;
+}
+
+.responsibility-panel h2 {
+  margin: 15px 0;
+}
+
+.responsibility-content p {
+  margin-top: 0;
+}
+
+.responsibility-content ul {
+  padding-left: 20px;
+  color: var(--texto, #34364A);
+  line-height: 2;
+}
+
+.responsibility-warning {
+  margin-top: 25px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--azul-claro, #35446D);
+  background: #F5F3F8;
+  font-size: .9rem;
+}
+
+
+/* -----------------------------------------------------
+   10. PROJETOS E INICIATIVAS
+   ----------------------------------------------------- */
+
+.about-initiatives {
+  padding: 105px 0;
+}
+
+.initiatives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.initiative-card {
+  padding: 34px;
+  border: 1px solid var(--borda, #E8E2EC);
+  background: rgba(255,255,255,.65);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.initiative-card:hover {
+  border-color: var(--lavanda, #9276B8);
+  transform: translateY(-3px);
+}
+
+.initiative-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--fonte-editorial, Georgia, serif);
+  font-size: 1.9rem;
+}
+
+.initiative-card p {
+  margin: 0;
+  color: var(--texto-suave, #77758A);
+  font-size: .93rem;
+}
+
+.initiative-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--lavanda, #9276B8);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+
+/* -----------------------------------------------------
+   11. ENCERRAMENTO
+   ----------------------------------------------------- */
+
+.about-closing {
+  padding: 100px 20px;
+  text-align: center;
+  color: #FFFFFF;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(146,118,184,.25),
+      transparent 50%
+    ),
+    #202B50;
+}
+
+.about-closing .about-eyebrow {
+  color: #DCD2EA;
+}
+
+.about-closing h2 {
+  max-width: 750px;
+  margin: 20px auto;
+  color: #FFFFFF;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+}
+
+.about-closing h2 span {
+  color: #DCD2EA;
+  font-style: italic;
+}
+
+.about-closing p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: rgba(255,255,255,.75);
+}
+
+.about-closing .about-slogan {
+  margin-top: 35px;
+  color: #DCD2EA;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+
+/* -----------------------------------------------------
+   12. RESPONSIVIDADE — TABLETS
+   ----------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+  .about-hero {
+    min-height: 500px;
+  }
+
+  .about-hero-background {
+    background-position: 62% center;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(12,22,49,.96),
+        rgba(12,22,49,.72) 55%,
+        rgba(12,22,49,.3)
+      ),
+      url("../assets/images/artemis-hero.jpe");
+  }
+
+  .about-hero-inner {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .about-origin-grid,
+  .values-layout,
+  .method-grid,
+  .responsibility-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .about-origin-grid,
+  .values-layout,
+  .method-grid {
+    gap: 40px;
+  }
+
+  .purpose-grid,
+  .pillars-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .responsibility-panel {
+    gap: 20px;
+    padding: 35px;
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   13. RESPONSIVIDADE — CELULARES
+   ----------------------------------------------------- */
+
+@media (max-width: 540px) {
+
+  .about-container {
+    width: min(100% - 30px, 1120px);
+  }
+
+  .about-hero {
+    min-height: 450px;
+  }
+
+  .about-hero-background {
+    background-position: 65% center;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(12,22,49,.94),
+        rgba(12,22,49,.68)
+      ),
+      url("../assets/images/artemis-hero.jpe");
+  }
+
+  .about-hero-inner {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .about-hero h1 {
+    font-size: 3.3rem;
+  }
+
+  .about-hero-copy {
+    font-size: 1rem;
+  }
+
+  .about-manifesto,
+  .about-origin,
+  .about-purpose,
+  .about-values,
+  .about-pillars,
+  .about-method,
+  .about-responsibility,
+  .about-initiatives {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .purpose-grid,
+  .pillars-grid,
+  .initiatives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .purpose-card {
+    min-height: auto;
+  }
+
+  .origin-art {
+    min-height: 290px;
+  }
+
+  .responsibility-panel {
+    padding: 25px 20px;
+  }
+
+  .about-closing {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   14. ACESSIBILIDADE
+   ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .purpose-card,
+  .initiative-card {
+    transition: none;
+  }
+
+  .purpose-card:hover,
+  .initiative-card:hover {
+    transform: none;
+  }
+
+}
+
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="44" height="44">
+        <span>ARTEMIS</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="saude-menstrual.html">Saúde menstrual</a>
+        <a href="condicoes.html">Condições ginecológicas</a>
+        <a href="cuidados-prevencao.html">Cuidados e prevenção</a>
+        <a href="ciencia.html">Ciência</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="sobre.html" aria-current="page">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo" class="about-page">
+
+    <!-- ABERTURA -->
+
+    
+<section class="about-hero">
+  <div class="about-hero-background"></div>
+
+  <div class="about-container about-hero-inner">
+    <div class="about-hero-text">
+      <p class="about-eyebrow">
+        ARTEMIS · Conhecer. Compreender. Cuidar.
+      </p>
+
+      <h1>Sobre a ARTEMIS</h1>
+
+      <p class="about-hero-copy">
+        Conheça a origem, a proposta e os princípios editoriais
+        da plataforma.
+      </p>
+    </div>
+  </div>
+</section>
+
+    <!-- MANIFESTO -->
+
+    <section class="about-manifesto">
+      <p class="about-eyebrow">Nossa ideia central</p>
+
+      <blockquote>
+        Informação não deve ser um privilégio.
+        <span>Conhecimento deve ser um caminho acessível.</span>
+      </blockquote>
+
+      <p>
+        Acreditamos que compreender o próprio corpo, conhecer a ciência
+        e ter acesso a informações responsáveis são partes importantes
+        da construção de uma sociedade mais consciente.
+      </p>
+    </section>
+
+    <!-- ORIGEM E INSPIRAÇÃO -->
+
+    <section class="about-origin">
+      <div class="about-container about-origin-grid">
+
+        <div class="origin-art" aria-hidden="true">
+          <span class="origin-art-symbol">☾</span>
+          <span class="origin-art-label">Inspiração · Artemis</span>
+        </div>
+
+        <div class="origin-text">
+          <p class="about-eyebrow">01 · Origem e inspiração</p>
+
+          <h2>Um nome que carrega significado.</h2>
+
+          <p>
+            Na mitologia grega, Ártemis é uma deusa associada à natureza,
+            à vida selvagem, à lua e à proteção. Sua representação atravessa
+            diferentes narrativas e interpretações, tornando-se uma referência
+            simbólica para a identidade da plataforma.
+          </p>
+
+          <p>
+            A escolha do nome ARTEMIS não pretende reproduzir a mitologia,
+            mas estabelecer uma conexão conceitual com ideias de autonomia,
+            conhecimento, natureza e proteção.
+          </p>
+
+          <p>
+            Essa inspiração se encontra com um propósito contemporâneo:
+            ampliar o acesso à educação em saúde feminina por meio da
+            informação científica, da tecnologia e da comunicação.
+          </p>
+
+          <div class="origin-note">
+            <p>
+              <strong>ARTEMIS:</strong> uma identidade inspirada na mitologia,
+              orientada pela ciência e construída em torno do conhecimento.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MISSÃO, VISÃO E PROPÓSITO -->
+
+    <section class="about-purpose">
+      <div class="about-container">
+
+        <div class="about-section-heading">
+          <p class="about-eyebrow">02 · Nosso propósito</p>
+          <h2>O que nos orienta.</h2>
+          <p>
+            A identidade da ARTEMIS é construída a partir de três
+            compromissos fundamentais.
+          </p>
+        </div>
+
+        <div class="purpose-grid">
+
+          <article class="purpose-card">
+            <span class="purpose-number">01</span>
+            <h3>Missão</h3>
+            <p>
+              Promover educação e conscientização sobre saúde feminina,
+              reunindo informações científicas em uma plataforma acessível,
+              organizada e responsável.
+            </p>
+          </article>
+
+          <article class="purpose-card">
+            <span class="purpose-number">02</span>
+            <h3>Visão</h3>
+            <p>
+              Contribuir para uma sociedade na qual o conhecimento sobre
+              saúde feminina seja mais acessível, valorizado e integrado
+              à educação e à produção científica.
+            </p>
+          </article>
+
+          <article class="purpose-card">
+            <span class="purpose-number">03</span>
+            <h3>Propósito</h3>
+            <p>
+              Aproximar ciência e sociedade, incentivando a curiosidade,
+              o pensamento crítico e a compreensão da saúde como parte
+              da qualidade de vida.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VALORES -->
+
+    <section class="about-values">
+      <div class="about-container values-layout">
+
+        <div class="values-intro">
+          <p class="about-eyebrow">03 · Nossos princípios</p>
+          <h2>Valores que orientam cada escolha.</h2>
+          <p>
+            Mais do que características institucionais, estes princípios
+            representam critérios que devem orientar a pesquisa,
+            a produção de conteúdo e a evolução da ARTEMIS.
+          </p>
+        </div>
+
+        <div class="values-list">
+
+          <article class="value-item">
+            <span class="value-index">01</span>
+            <div>
+              <h3>Responsabilidade científica</h3>
+              <p>Compromisso com fontes confiáveis, evidências e transparência.</p>
+            </div>
+          </article>
+
+          <article class="value-item">
+            <span class="value-index">02</span>
+            <div>
+              <h3>Acessibilidade</h3>
+              <p>Informação apresentada de maneira compreensível e organizada.</p>
+            </div>
+          </article>
+
+          <article class="value-item">
+            <span class="value-index">03</span>
+            <div>
+              <h3>Ética e respeito</h3>
+              <p>Comunicação cuidadosa, sem estigmas, julgamentos ou sensacionalismo.</p>
+            </div>
+          </article>
+
+          <article class="value-item">
+            <span class="value-index">04</span>
+            <div>
+              <h3>Autonomia</h3>
+              <p>Valorização do conhecimento como instrumento de compreensão e participação.</p>
+            </div>
+          </article>
+
+          <article class="value-item">
+            <span class="value-index">05</span>
+            <div>
+              <h3>Inovação</h3>
+              <p>Uso consciente da tecnologia para ampliar possibilidades educativas.</p>
+            </div>
+          </article>
+
+          <article class="value-item">
+            <span class="value-index">06</span>
+            <div>
+              <h3>Pensamento crítico</h3>
+              <p>Incentivo à investigação, à análise e à avaliação das informações.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PILARES -->
+
+    <section class="about-pillars">
+      <div class="about-container">
+
+        <div class="about-section-heading">
+          <p class="about-eyebrow">04 · Nossa estrutura</p>
+          <h2>Três pilares. Um mesmo propósito.</h2>
+          <p>
+            A ARTEMIS conecta diferentes áreas do conhecimento para
+            construir uma experiência educativa integrada.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+
+          <article class="pillar-card">
+            <span class="pillar-symbol" aria-hidden="true">✧</span>
+            <h3>Ciência</h3>
+            <p>
+              A investigação científica é a base do conteúdo. Estudos,
+              publicações e fontes institucionais orientam a construção
+              das informações apresentadas.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-symbol" aria-hidden="true">◇</span>
+            <h3>Educação</h3>
+            <p>
+              O conhecimento precisa ser compreensível. Por isso, a
+              plataforma busca transformar informações complexas em
+              materiais educativos claros e organizados.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-symbol" aria-hidden="true">⌘</span>
+            <h3>Tecnologia</h3>
+            <p>
+              Recursos digitais e soluções tecnológicas são explorados
+              como instrumentos para organizar, apresentar e ampliar
+              o acesso ao conhecimento.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- METODOLOGIA -->
+
+    <section class="about-method">
+      <div class="about-container method-grid">
+
+        <div>
+          <p class="about-eyebrow">05 · Como trabalhamos</p>
+          <h2>Conhecimento exige método.</h2>
+
+          <p>
+            A produção de conteúdo da ARTEMIS deve seguir um processo
+            organizado de pesquisa, seleção, interpretação e apresentação
+            de informações.
+          </p>
+
+          <p>
+            O objetivo é oferecer materiais que possam ser consultados
+            com clareza, permitindo que o leitor identifique de onde
+            vêm as informações e quais são seus limites.
+          </p>
+        </div>
+
+        <div class="method-steps">
+
+          <article class="method-step">
+            <span>01</span>
+            <div>
+              <h3>Identificação do tema</h3>
+              <p>Definição do assunto, da pergunta central e dos objetivos educativos.</p>
+            </div>
+          </article>
+
+          <article class="method-step">
+            <span>02</span>
+            <div>
+              <h3>Pesquisa de fontes</h3>
+              <p>Consulta a estudos científicos, publicações acadêmicas e instituições reconhecidas.</p>
+            </div>
+          </article>
+
+          <article class="method-step">
+            <span>03</span>
+            <div>
+              <h3>Análise das informações</h3>
+              <p>Observação da qualidade, da atualidade e das limitações das evidências disponíveis.</p>
+            </div>
+          </article>
+
+          <article class="method-step">
+            <span>04</span>
+            <div>
+              <h3>Produção editorial</h3>
+              <p>Organização do conteúdo em linguagem acessível, preservando o rigor científico.</p>
+            </div>
+          </article>
+
+          <article class="method-step">
+            <span>05</span>
+            <div>
+              <h3>Referências e atualização</h3>
+              <p>Identificação das fontes utilizadas e revisão dos materiais quando necessário.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESPONSABILIDADE EDITORIAL -->
+
+    <section class="about-responsibility">
+      <div class="about-container">
+
+        <div class="responsibility-panel">
+
+          <div>
+            <p class="about-eyebrow">06 · Transparência</p>
+            <h2>Informar também é assumir responsabilidades.</h2>
+          </div>
+
+          <div class="responsibility-content">
+            <p>
+              A ARTEMIS é um projeto independente de caráter educativo.
+              Seu conteúdo tem como finalidade informar, contextualizar
+              e incentivar a busca por conhecimento sobre saúde feminina.
+            </p>
+
+            <p>
+              Para preservar a transparência, a plataforma estabelece
+              os seguintes compromissos:
+            </p>
+
+            <ul>
+              <li>Indicar fontes e referências sempre que aplicável.</li>
+              <li>Distinguir evidências científicas de hipóteses e opiniões.</li>
+              <li>Evitar afirmações sem fundamentação adequada.</li>
+              <li>Reconhecer incertezas e limitações dos estudos.</li>
+              <li>Identificar conteúdos educativos, análises e materiais de terceiros.</li>
+              <li>Revisar informações quando novas evidências relevantes estiverem disponíveis.</li>
+            </ul>
+
+            <div class="responsibility-warning">
+              <strong>Importante:</strong> a ARTEMIS não realiza diagnósticos,
+              não substitui consultas, exames ou acompanhamento profissional
+              e não deve ser utilizada como ferramenta de decisão médica.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJETOS E INICIATIVAS -->
+
+    <section class="about-initiatives">
+      <div class="about-container">
+
+        <div class="about-section-heading">
+          <p class="about-eyebrow">07 · Desenvolvimento</p>
+          <h2>Um projeto em construção.</h2>
+          <p>
+            A ARTEMIS é pensada como uma plataforma em evolução,
+            aberta à pesquisa, ao desenvolvimento de ideias e à
+            criação de iniciativas educativas.
+          </p>
+        </div>
+
+        <div class="initiatives-grid">
+
+          <article class="initiative-card">
+            <span class="initiative-tag">Pesquisa e produção</span>
+            <h3>ARTEMIS Research</h3>
+            <p>
+              Espaço dedicado à divulgação de pesquisas, análises,
+              projetos científicos e iniciativas relacionadas à
+              saúde feminina, à ciência e à tecnologia.
+            </p>
+          </article>
+
+          <article class="initiative-card">
+            <span class="initiative-tag">Educação e conscientização</span>
+            <h3>Conhecimento em circulação</h3>
+            <p>
+              Desenvolvimento de materiais educativos, conteúdos
+              informativos e recursos que contribuam para aproximar
+              a produção científica do cotidiano das pessoas.
+            </p>
+          </article>
+
+          <article class="initiative-card">
+            <span class="initiative-tag">Tecnologia e inovação</span>
+            <h3>Soluções digitais</h3>
+            <p>
+              Exploração de ferramentas e recursos digitais que
+              possam melhorar a organização, a apresentação e
+              o acesso a informações educativas.
+            </p>
+          </article>
+
+          <article class="initiative-card">
+            <span class="initiative-tag">Colaboração</span>
+            <h3>Construção coletiva</h3>
+            <p>
+              Possibilidade de desenvolver futuras iniciativas
+              com estudantes, pesquisadores, educadores e
+              profissionais de diferentes áreas.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ENCERRAMENTO -->
+
+    <section class="about-closing">
+      <p class="about-eyebrow">ARTEMIS</p>
+
+      <h2>
+        O conhecimento transforma a maneira como
+        <span>compreendemos o mundo.</span>
+      </h2>
+
+      <p>
+        Seguimos construindo um espaço no qual ciência, educação
+        e informação caminham juntas para ampliar o conhecimento
+        sobre a saúde feminina.
+      </p>
+
+      <p class="about-slogan">
+        Conhecer. Compreender. Cuidar.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <a class="brand brand-footer" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="36" height="36">
+        <span>ARTEMIS</span>
+      </a>
+
+      <p>Conhecer. Compreender. Cuidar.</p>
+
+      <small>
+        © <span id="current-year"></span> ARTEMIS. Projeto educativo independente.
+      </small>
+
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "conditions": [
+    {
+      "slug": "endometriose",
+      "name": "Endometriose",
+      "status": "planejado"
+    },
+    {
+      "slug": "sop",
+      "name": "Síndrome dos Ovários Policísticos (SOP)",
+      "status": "planejado"
+    },
+    {
+      "slug": "adenomiose",
+      "name": "Adenomiose",
+      "status": "planejado"
+    },
+    {
+      "slug": "miomas-uterinos",
+      "name": "Miomas uterinos",
+      "status": "planejado"
+    },
+    {
+      "slug": "cistos-ovarianos",
+      "name": "Cistos ovarianos",
+      "status": "planejado"
+    },
+    {
+      "slug": "spm",
+      "name": "Síndrome Pré-Menstrual (SPM)",
+      "status": "planejado"
+    },
+    {
+      "slug": "tdpm",
+      "name": "Transtorno Disfórico Pré-Menstrual (TDPM)",
+      "status": "planejado"
+    },
+    {
+      "slug": "infeccoes-ginecologicas",
+      "name": "Infecções ginecológicas",
+      "status": "planejado"
+    },
+    {
+      "slug": "hpv",
+      "name": "HPV",
+      "status": "planejado"
+    },
+    {
+      "slug": "canceres-ginecologicos",
+      "name": "Cânceres ginecológicos",
+      "status": "planejado"
+    },
+    {
+      "slug": "insuficiencia-ovariana-prematura",
+      "name": "Insuficiência ovariana prematura",
+      "status": "planejado"
+    },
+    {
+      "slug": "vulvodinia",
+      "name": "Vulvodínia",
+      "status": "planejado"
+    }
+  ]
+}

@@ -1,0 +1,1197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore conteúdos interativos sobre saúde menstrual, anatomia, ciclo, hormônios, menstruação e bem-estar.">
+
+  <meta name="theme-color" content="#202B50">
+
+  <title>Saúde menstrual | ARTEMIS</title>
+
+  <link rel="icon" href="../assets/logo/artemis.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+
+  <style>
+    /* =====================================
+       SAÚDE MENSTRUAL — ESTILOS DA PÁGINA
+    ===================================== */
+
+    .saude-page {
+      --saude-rosa: #C982A0;
+      --saude-lilas: #EAE2F2;
+      --saude-vermelho: #B94D59;
+      --saude-verde: #397B61;
+      --saude-fundo: #FAF8F3;
+      --saude-texto: #34364A;
+    }
+
+    .saude-page section {
+      scroll-margin-top: 100px;
+    }
+
+    .saude-intro {
+      margin-bottom: 42px;
+    }
+
+    .saude-intro .intro-destaque {
+      font-family: var(--fonte-editorial);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--azul-profundo);
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .saude-etiqueta {
+      display: inline-block;
+      color: var(--lavanda);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .saude-titulo {
+      font-family: var(--fonte-editorial);
+      color: var(--azul-profundo);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .saude-texto {
+      color: var(--texto-suave);
+      line-height: 1.85;
+      max-width: 760px;
+    }
+
+    .saude-bloco {
+      margin: 65px 0;
+    }
+
+    .saude-bloco-cabecalho {
+      margin-bottom: 25px;
+    }
+
+    .saude-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .saude-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 15px;
+      padding: 25px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .saude-card:hover {
+      transform: translateY(-4px);
+      border-color: #C7B4D9;
+      box-shadow: 0 12px 28px rgba(32, 43, 80, .07);
+    }
+
+    .saude-card-numero {
+      color: var(--lavanda);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      margin-bottom: 13px;
+    }
+
+    .saude-card h3 {
+      color: var(--azul-profundo);
+      font-family: var(--fonte-editorial);
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .saude-card p {
+      color: var(--texto-suave);
+      font-size: .94rem;
+      line-height: 1.75;
+    }
+
+    .saude-icone {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .saude-card-destaque {
+      background: #F2EDF7;
+      border-color: #E2D7EC;
+    }
+
+    /* ÍNDICE */
+
+    .saude-indice {
+      background: var(--azul-profundo);
+      color: white;
+      padding: 30px;
+      border-radius: 18px;
+      margin: 45px 0;
+    }
+
+    .saude-indice h2 {
+      color: white;
+      font-family: var(--fonte-editorial);
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .saude-indice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .saude-indice a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 9px;
+      font-size: .88rem;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .saude-indice a:hover {
+      background: rgba(255,255,255,.12);
+      border-color: var(--lilas);
+    }
+
+    /* FASES DO CICLO */
+
+    .fase-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+    }
+
+    .fase-card::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(146, 118, 184, .09);
+      right: -25px;
+      bottom: -25px;
+    }
+
+    .fase-card .fase-periodo {
+      color: var(--lavanda);
+      font-size: .75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+    }
+
+    /* HORMÔNIOS */
+
+    .hormonio-card {
+      border-left: 4px solid var(--lavanda);
+    }
+
+    .hormonio-sigla {
+      display: inline-block;
+      background: var(--saude-lilas);
+      color: var(--azul-profundo);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-weight: 700;
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+
+    /* DETALHES EXPANSÍVEIS */
+
+    .saude-expansivel {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .saude-expansivel summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 18px 22px;
+      color: var(--azul-profundo);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .saude-expansivel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .saude-expansivel summary::after {
+      content: "+";
+      color: var(--lavanda);
+      font-size: 1.5rem;
+      font-weight: 400;
+    }
+
+    .saude-expansivel[open] summary::after {
+      content: "−";
+    }
+
+    .saude-expansivel-conteudo {
+      padding: 0 22px 20px;
+      color: var(--texto-suave);
+      line-height: 1.8;
+    }
+
+    /* MITOS E VERDADES */
+
+    .mitos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .mito-card {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .mito-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 22px rgba(32, 43, 80, .07);
+    }
+
+    .mito-status {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 13px;
+    }
+
+    .mito-status.mito {
+      color: var(--saude-vermelho);
+      background: #FBE9E9;
+    }
+
+    .mito-status.verdade {
+      color: var(--saude-verde);
+      background: #E5F3EA;
+    }
+
+    .mito-card h3 {
+      color: var(--azul-profundo);
+      font-family: var(--fonte-editorial);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .mito-card p {
+      color: var(--texto-suave);
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+
+    /* ALERTAS */
+
+    .saude-alerta {
+      background: #F2EDF7;
+      border: 1px solid #DED2E9;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 25px 0;
+    }
+
+    .saude-alerta h3 {
+      color: var(--azul-profundo);
+      font-family: var(--fonte-editorial);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .saude-lista {
+      padding-left: 22px;
+      color: var(--texto-suave);
+      line-height: 1.9;
+    }
+
+    .saude-referencias a {
+      color: var(--azul-claro);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .saude-referencias li {
+      margin-bottom: 12px;
+    }
+
+    .saude-voltar-topo {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--azul-profundo);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .saude-voltar-topo:hover {
+      color: var(--lavanda);
+    }
+
+    .saude-final {
+      background: var(--azul-profundo);
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin-top: 65px;
+    }
+
+    .saude-final h2 {
+      color: white;
+      font-family: var(--fonte-editorial);
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .saude-final p {
+      color: rgba(255,255,255,.82);
+      line-height: 1.8;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 650px) {
+      .saude-grid,
+      .mitos-grid,
+      .saude-indice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .saude-card {
+        padding: 21px;
+      }
+
+      .saude-indice,
+      .saude-final {
+        padding: 23px;
+      }
+
+      .saude-bloco {
+        margin: 45px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .saude-card,
+      .mito-card,
+      .saude-indice a {
+        transition: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="44" height="44">
+        <span>ARTEMIS</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="saude-menstrual.html" aria-current="page">Saúde menstrual</a>
+        <a href="condicoes.html">Condições ginecológicas</a>
+        <a href="cuidados-prevencao.html">Cuidados e prevenção</a>
+        <a href="ciencia.html">Ciência</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo" class="saude-page">
+
+    <!-- HERO -->
+
+    <section class="page-hero">
+      <div class="container">
+
+        <p class="eyebrow">ARTEMIS · Conhecer. Compreender. Cuidar.</p>
+
+        <h1>Saúde menstrual</h1>
+
+        <p>
+          O corpo comunica, transforma-se e apresenta diferentes
+          processos ao longo da vida. Conhecer o ciclo menstrual
+          é uma maneira de compreender melhor esses processos.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container narrow">
+
+        <!-- INTRODUÇÃO -->
+
+        <div class="saude-intro">
+
+          <span class="saude-etiqueta">Um espaço de conhecimento</span>
+
+          <p class="intro-destaque">
+            A informação transforma a maneira como compreendemos
+            nosso corpo.
+          </p>
+
+          <p class="saude-texto">
+            A saúde menstrual envolve aspectos físicos, hormonais,
+            emocionais e sociais. Nesta seção, você encontrará
+            explicações sobre o funcionamento do ciclo, suas
+            características e temas importantes para a conscientização
+            sobre a saúde feminina.
+          </p>
+
+        </div>
+
+        <!-- ÍNDICE -->
+
+        <nav class="saude-indice" aria-label="Índice da página">
+
+          <h2>Explore esta seção</h2>
+
+          <div class="saude-indice-grid">
+
+            <a href="#anatomia">01 · Anatomia</a>
+            <a href="#ciclo">02 · Ciclo menstrual</a>
+            <a href="#fases">03 · Fases do ciclo</a>
+            <a href="#hormonios">04 · Hormônios</a>
+            <a href="#menstruacao">05 · Menstruação</a>
+            <a href="#sintomas">06 · Sintomas</a>
+            <a href="#colicas">07 · Cólicas</a>
+            <a href="#vida">08 · Ao longo da vida</a>
+            <a href="#mitos">09 · Mitos e verdades</a>
+            <a href="#acompanhamento">10 · Acompanhamento</a>
+
+          </div>
+
+        </nav>
+
+        <!-- ANATOMIA -->
+
+        <section class="saude-bloco" id="anatomia">
+
+          <div class="saude-bloco-cabecalho">
+
+            <span class="saude-etiqueta">01 · Conhecendo o corpo</span>
+
+            <h2 class="saude-titulo">Anatomia do sistema reprodutor</h2>
+
+            <p class="saude-texto">
+              Diferentes estruturas trabalham em conjunto nos
+              processos hormonais e reprodutivos.
+              Clique nos cartões para conhecer suas funções.
+            </p>
+
+          </div>
+
+          <div class="saude-grid">
+
+            <details class="saude-expansivel">
+              <summary>Ovários</summary>
+              <div class="saude-expansivel-conteudo">
+                São órgãos responsáveis pela produção de hormônios,
+                como estrogênio e progesterona. Também abrigam
+                os folículos ovarianos, nos quais os ovócitos
+                se desenvolvem.
+              </div>
+            </details>
+
+            <details class="saude-expansivel">
+              <summary>Tubas uterinas</summary>
+              <div class="saude-expansivel-conteudo">
+                Conectam a região próxima aos ovários ao útero.
+                Participam do transporte do ovócito e podem ser
+                o local onde ocorre a fecundação.
+              </div>
+            </details>
+
+            <details class="saude-expansivel">
+              <summary>Útero</summary>
+              <div class="saude-expansivel-conteudo">
+                É um órgão muscular. Sua camada interna, chamada
+                endométrio, passa por transformações durante
+                o ciclo menstrual.
+              </div>
+            </details>
+
+            <details class="saude-expansivel">
+              <summary>Colo do útero</summary>
+              <div class="saude-expansivel-conteudo">
+                É a porção inferior do útero, que se comunica
+                com a vagina. O muco cervical pode mudar de
+                consistência ao longo do ciclo.
+              </div>
+            </details>
+
+            <details class="saude-expansivel">
+              <summary>Vagina</summary>
+              <div class="saude-expansivel-conteudo">
+                É um canal muscular que conecta o colo do útero
+                à parte externa do corpo e permite a saída
+                do fluxo menstrual.
+              </div>
+            </details>
+
+          </div>
+
+        </section>
+
+        <!-- CICLO -->
+
+        <section class="saude-bloco" id="ciclo">
+
+          <div class="saude-bloco-cabecalho">
+
+            <span class="saude-etiqueta">02 · Fisiologia</span>
+
+            <h2 class="saude-titulo">O que é o ciclo menstrual?</h2>
+
+          </div>
+
+          <div class="saude-card saude-card-destaque">
+
+            <span class="saude-icone">✦</span>
+
+            <h3>Um processo cíclico</h3>
+
+            <p>
+              O ciclo menstrual é um conjunto de mudanças hormonais
+              e fisiológicas que ocorre principalmente nos ovários
+              e no útero.
+            </p>
+
+            <p>
+              Seu primeiro dia corresponde ao primeiro dia
+              do sangramento menstrual. Durante o ciclo, o
+              endométrio se modifica e os ovários passam por
+              processos relacionados ao desenvolvimento folicular
+              e à ovulação.
+            </p>
+
+          </div>
+
+          <div class="saude-grid" style="margin-top:18px;">
+
+            <div class="saude-card">
+              <span class="saude-card-numero">OVÁRIOS</span>
+              <h3>Atividade ovariana</h3>
+              <p>
+                Desenvolvimento dos folículos e possível liberação
+                de um ovócito durante a ovulação.
+              </p>
+            </div>
+
+            <div class="saude-card">
+              <span class="saude-card-numero">ÚTERO</span>
+              <h3>Transformações uterinas</h3>
+              <p>
+                Crescimento e descamação do endométrio em resposta
+                às alterações hormonais.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- FASES -->
+
+        <section class="saude-bloco" id="fases">
+
+          <div class="saude-bloco-cabecalho">
+
+            <span class="saude-etiqueta">03 · Etapas do ciclo</span>
+
+            <h2 class="saude-titulo">As fases do ciclo menstrual</h2>
+
+            <p class="saude-texto">
+              O ciclo pode ser compreendido por meio de quatro
+              etapas didáticas. A duração de cada uma varia
+              entre as pessoas e entre os ciclos.
+            </p>
+
+          </div>
+
+          <div class="saude-grid">
+
+            <article class="saude-card fase-card">
+              <p class="fase-periodo">Etapa 01</p>
+              <h3>Fase menstrual</h3>
+              <p>
+                O endométrio descama e é eliminado pela vagina
+                na forma de fluxo menstrual.
+              </p>
+            </article>
+
+            <article class="saude-card fase-card">
+              <p class="fase-periodo">Etapa 02</p>
+              <h3>Fase folicular</h3>
+              <p>
+                Os folículos ovarianos se desenvolvem e o
+                estrogênio contribui para o crescimento
+                do endométrio.
+              </p>
+            </article>
+
+            <article class="saude-card fase-card">
+              <p class="fase-periodo">Etapa 03</p>
+              <h3>Ovulação</h3>
+              <p>
+                Um ovário libera um ovócito em resposta
+                a alterações hormonais, especialmente
+                ao aumento de LH.
+              </p>
+            </article>
+
+            <article class="saude-card fase-card">
+              <p class="fase-periodo">Etapa 04</p>
+              <h3>Fase lútea</h3>
+              <p>
+                O corpo lúteo produz principalmente progesterona.
+                Quando não ocorre gestação, seus níveis hormonais
+                diminuem.
+              </p>
+            </article>
+
+          </div>
+
+          <div class="saude-alerta">
+            <h3>Uma observação importante</h3>
+            <p>
+              Os 28 dias são uma referência didática, não uma regra.
+              A ovulação também não acontece obrigatoriamente no
+              14º dia. O momento varia conforme o ciclo.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- HORMÔNIOS -->
+
+        <section class="saude-bloco" id="hormonios">
+
+          <div class="saude-bloco-cabecalho">
+
+            <span class="saude-etiqueta">04 · Regulação hormonal</span>
+
+            <h2 class="saude-titulo">Os hormônios envolvidos</h2>
+
+            <p class="saude-texto">
+              O hipotálamo, a hipófise e os ovários participam
+              de uma comunicação hormonal que regula o ciclo.
+            </p>
+
+          </div>
+
+          <div class="saude-grid">
+
+            <article class="saude-card hormonio-card">
+              <span class="hormonio-sigla">FSH</span>
+              <h3>Hormônio folículo-estimulante</h3>
+              <p>
+                Participa do desenvolvimento dos folículos
+                ovarianos.
+              </p>
+            </article>
+
+            <article class="saude-card hormonio-card">
+              <span class="hormonio-sigla">LH</span>
+              <h3>Hormônio luteinizante</h3>
+              <p>
+                Seu aumento acentuado está relacionado
+                ao desencadeamento da ovulação.
+              </p>
+            </article>
+
+            <article class="saude-card hormonio-card">
+              <span class="hormonio-sigla">ESTROGÊNIO</span>
+              <h3>Estrogênio</h3>
+              <p>
+                Participa de diversas funções do organismo
+                e contribui para o crescimento do endométrio.
+              </p>
+            </article>
+
+            <article class="saude-card hormonio-card">
+              <span class="hormonio-sigla">PROGESTERONA</span>
+              <h3>Progesterona</h3>
+              <p>
+                Participa da preparação e manutenção
+                do endométrio após a ovulação.
+              </p>
+            </article>
+
+            <article class="saude-card hormonio-card">
+              <span class="hormonio-sigla">GnRH</span>
+              <h3>Hormônio liberador de gonadotrofinas</h3>
+              <p>
+                É produzido pelo hipotálamo e regula
+                a liberação de FSH e LH pela hipófise.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- MENSTRUAÇÃO -->
+
+        <section class="saude-bloco" id="menstruacao">
+
+          <span class="saude-etiqueta">05 · O fluxo menstrual</span>
+
+          <h2 class="saude-titulo">Compreendendo a menstruação</h2>
+
+          <div class="saude-card saude-card-destaque">
+
+            <h3>Por que menstruamos?</h3>
+
+            <p>
+              A menstruação é a eliminação de sangue e tecido
+              proveniente do endométrio pela vagina. Ela ocorre
+              quando as alterações hormonais levam à descamação
+              dessa camada uterina.
+            </p>
+
+            <p>
+              A duração, a intensidade e a aparência do fluxo
+              podem variar. A cor também pode apresentar
+              diferenças ao longo dos dias.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- SINTOMAS -->
+
+        <section class="saude-bloco" id="sintomas">
+
+          <span class="saude-etiqueta">06 · Manifestações</span>
+
+          <h2 class="saude-titulo">Alterações e sintomas comuns</h2>
+
+          <p class="saude-texto">
+            Algumas pessoas apresentam manifestações físicas
+            e emocionais antes ou durante a menstruação.
+            A intensidade e a combinação desses sintomas
+            variam individualmente.
+          </p>
+
+          <div class="saude-grid" style="margin-top:22px;">
+
+            <article class="saude-card">
+              <span class="saude-icone">✧</span>
+              <h3>Manifestações físicas</h3>
+              <ul class="saude-lista">
+                <li>Cólicas e desconforto abdominal;</li>
+                <li>Inchaço abdominal;</li>
+                <li>Sensibilidade nas mamas;</li>
+                <li>Dores de cabeça;</li>
+                <li>Cansaço;</li>
+                <li>Alterações intestinais;</li>
+                <li>Modificações no apetite.</li>
+              </ul>
+            </article>
+
+            <article class="saude-card">
+              <span class="saude-icone">✧</span>
+              <h3>Manifestações emocionais</h3>
+              <ul class="saude-lista">
+                <li>Irritabilidade;</li>
+                <li>Variações de humor;</li>
+                <li>Maior sensibilidade emocional;</li>
+                <li>Alterações no sono;</li>
+                <li>Dificuldade de concentração.</li>
+              </ul>
+            </article>
+
+          </div>
+
+          <div class="saude-alerta">
+            <h3>Importante</h3>
+            <p>
+              Essas manifestações não são exclusivas do ciclo
+              menstrual. Sua presença isolada não permite
+              identificar uma condição específica.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- CÓLICAS -->
+
+        <section class="saude-bloco" id="colicas">
+
+          <span class="saude-etiqueta">07 · Dor menstrual</span>
+
+          <h2 class="saude-titulo">Cólicas menstruais</h2>
+
+          <div class="saude-grid">
+
+            <article class="saude-card">
+              <h3>Dismenorreia primária</h3>
+              <p>
+                Está relacionada principalmente à ação das
+                prostaglandinas, substâncias que participam
+                das contrações uterinas.
+              </p>
+            </article>
+
+            <article class="saude-card">
+              <h3>Dismenorreia secundária</h3>
+              <p>
+                Pode estar associada a condições ginecológicas,
+                como endometriose e adenomiose, entre outras.
+              </p>
+            </article>
+
+          </div>
+
+          <div class="saude-alerta">
+            <h3>Dor não deve ser ignorada</h3>
+            <p>
+              Dor intensa, persistente ou que interfere nas
+              atividades cotidianas merece atenção e avaliação
+              profissional.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- AO LONGO DA VIDA -->
+
+        <section class="saude-bloco" id="vida">
+
+          <span class="saude-etiqueta">08 · Desenvolvimento</span>
+
+          <h2 class="saude-titulo">Saúde menstrual ao longo da vida</h2>
+
+          <div class="saude-grid">
+
+            <article class="saude-card">
+              <p class="saude-card-numero">PUBERDADE</p>
+              <h3>Menarca</h3>
+              <p>
+                É a primeira menstruação. Nos primeiros anos,
+                os ciclos podem apresentar maior irregularidade
+                enquanto o sistema hormonal amadurece.
+              </p>
+            </article>
+
+            <article class="saude-card">
+              <p class="saude-card-numero">VIDA REPRODUTIVA</p>
+              <h3>Variações do ciclo</h3>
+              <p>
+                Os ciclos podem mudar em resposta a fatores
+                fisiológicos, hormonais e condições de saúde.
+              </p>
+            </article>
+
+            <article class="saude-card">
+              <p class="saude-card-numero">TRANSIÇÃO</p>
+              <h3>Perimenopausa</h3>
+              <p>
+                Período que antecede a menopausa, no qual
+                podem ocorrer mudanças no padrão menstrual.
+              </p>
+            </article>
+
+            <article class="saude-card">
+              <p class="saude-card-numero">MENOPAUSA</p>
+              <h3>Fim dos ciclos menstruais</h3>
+              <p>
+                É definida após 12 meses consecutivos sem
+                menstruação, quando não existe outra causa
+                que explique a ausência do sangramento.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- MITOS E VERDADES -->
+
+        <section class="saude-bloco" id="mitos">
+
+          <div class="saude-bloco-cabecalho">
+
+            <span class="saude-etiqueta">09 · Desconstruindo ideias</span>
+
+            <h2 class="saude-titulo">Mitos e verdades</h2>
+
+            <p class="saude-texto">
+              Nem tudo o que ouvimos sobre menstruação tem
+              fundamento científico. Explore os cartões
+              e descubra o que a ciência explica.
+            </p>
+
+          </div>
+
+          <div class="mitos-grid">
+
+            <article class="mito-card">
+              <span class="mito-status mito">MITO</span>
+              <h3>Todo ciclo menstrual dura 28 dias.</h3>
+              <p>
+                Os 28 dias são apenas uma referência didática.
+                A duração dos ciclos pode variar entre as pessoas
+                e ao longo do tempo.
+              </p>
+            </article>
+
+            <article class="mito-card">
+              <span class="mito-status verdade">VERDADE</span>
+              <h3>O ciclo pode variar durante a adolescência.</h3>
+              <p>
+                Nos primeiros anos após a menarca, a irregularidade
+                pode ser mais frequente. Mudanças importantes
+                ou persistentes merecem avaliação.
+              </p>
+            </article>
+
+            <article class="mito-card">
+              <span class="mito-status mito">MITO</span>
+              <h3>A ovulação sempre acontece no 14º dia.</h3>
+              <p>
+                O momento da ovulação varia conforme a duração
+                e as características de cada ciclo.
+              </p>
+            </article>
+
+            <article class="mito-card">
+              <span class="mito-status verdade">VERDADE</span>
+              <h3>É possível apresentar sintomas antes da menstruação.</h3>
+              <p>
+                Algumas pessoas apresentam manifestações físicas
+                e emocionais nos dias que antecedem o sangramento.
+              </p>
+            </article>
+
+            <article class="mito-card">
+              <span class="mito-status mito">MITO</span>
+              <h3>Cólicas intensas devem ser suportadas.</h3>
+              <p>
+                Dor intensa ou que prejudica atividades cotidianas
+                merece atenção. Não deve ser automaticamente
+                considerada normal.
+              </p>
+            </article>
+
+            <article class="mito-card">
+              <span class="mito-status verdade">VERDADE</span>
+              <h3>A menstruação pode apresentar variações.</h3>
+              <p>
+                A duração, o fluxo e a aparência podem mudar.
+                É importante observar alterações persistentes
+                ou acompanhadas de outros sintomas.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- ACOMPANHAMENTO -->
+
+        <section class="saude-bloco" id="acompanhamento">
+
+          <span class="saude-etiqueta">10 · Atenção à saúde</span>
+
+          <h2 class="saude-titulo">Quando procurar acompanhamento?</h2>
+
+          <p class="saude-texto">
+            Observar o próprio padrão menstrual pode ajudar
+            a perceber mudanças. Algumas situações merecem
+            avaliação por um profissional de saúde.
+          </p>
+
+          <div class="saude-card" style="margin-top:22px;">
+
+            <h3>Sinais que merecem atenção</h3>
+
+            <ul class="saude-lista">
+              <li>Dores menstruais intensas ou persistentes;</li>
+              <li>Sangramento muito intenso ou prolongado;</li>
+              <li>Ausência de menstruação por período prolongado;</li>
+              <li>Sangramentos fora do período menstrual;</li>
+              <li>Alterações persistentes no padrão do ciclo;</li>
+              <li>Sintomas que prejudicam atividades cotidianas;</li>
+              <li>Mudanças que provoquem preocupação.</li>
+            </ul>
+
+          </div>
+
+          <div class="saude-alerta">
+            <h3>Um cuidado especial na adolescência</h3>
+            <p>
+              Os ciclos podem ser naturalmente mais irregulares
+              nos primeiros anos após a menarca. Entretanto,
+              intervalos muito prolongados, especialmente
+              próximos de 90 dias, merecem avaliação profissional.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- REFERÊNCIAS -->
+
+        <section class="saude-bloco saude-referencias" id="referencias">
+
+          <span class="saude-etiqueta">Conhecimento científico</span>
+
+          <h2 class="saude-titulo">Referências e aprofundamento</h2>
+
+          <p class="saude-texto">
+            A ARTEMIS valoriza a divulgação científica e o acesso
+            a informações fundamentadas. Estas instituições
+            oferecem materiais para aprofundamento:
+          </p>
+
+          <div class="saude-card" style="margin-top:22px;">
+
+            <ul class="saude-lista">
+
+              <li>
+                <a href="https://www.who.int/health-topics/menstrual-health" target="_blank" rel="noopener noreferrer">
+                  Organização Mundial da Saúde — Saúde menstrual
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.nichd.nih.gov/health/topics/menstruation" target="_blank" rel="noopener noreferrer">
+                  National Institute of Child Health and Human Development — Menstruação
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.nhs.uk/conditions/periods/" target="_blank" rel="noopener noreferrer">
+                  National Health Service — Menstruação
+                </a>
+              </li>
+
+              <li>
+                <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2015/12/menstruation-in-girls-and-adolescents-using-the-menstrual-cycle-as-a-vital-sign" target="_blank" rel="noopener noreferrer">
+                  American College of Obstetricians and Gynecologists — Menstruação na adolescência
+                </a>
+              </li>
+
+            </ul>
+
+            <p>
+              <strong>Atualização editorial:</strong> dezembro de 2026.
+            </p>
+
+            <p>
+              Os conteúdos devem passar por revisão das referências
+              e atualização científica antes da publicação definitiva.
+            </p>
+
+          </div>
+
+        </section>
+
+        <!-- ENCERRAMENTO -->
+
+        <section class="saude-final">
+
+          <span class="saude-etiqueta">ARTEMIS · Educação e conscientização</span>
+
+          <h2>Conhecer. Compreender. Cuidar.</h2>
+
+          <p>
+            Informação de qualidade é um caminho para ampliar
+            a compreensão sobre a saúde feminina. Conhecimento
+            também é uma forma de cuidado.
+          </p>
+
+        </section>
+
+        <p>
+          <a class="saude-voltar-topo" href="#conteudo">
+            ↑ Voltar ao início
+          </a>
+        </p>
+
+        <p>
+          <a href="../index.html">← Voltar para a página inicial</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <a class="brand brand-footer" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="36" height="36">
+        <span>ARTEMIS</span>
+      </a>
+
+      <p>Conhecer. Compreender. Cuidar.</p>
+
+      <small>
+        © <span id="current-year"></span> ARTEMIS. Projeto educativo independente.
+      </small>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Pesquisas, descobertas, inovação e produção científica sobre saúde feminina.">
+  <meta name="theme-color" content="#202B50">
+
+  <title>Ciência | ARTEMIS</title>
+
+  <link rel="icon" href="../assets/logo/artemis.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+
+  <style>
+    .science-page {
+      --science-border: var(--borda, #E8E2EC);
+      --science-muted: var(--texto-suave, #77758A);
+      padding-bottom: 70px;
+    }
+
+    .science-intro {
+      max-width: 790px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .science-intro h2 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .science-intro p {
+      color: var(--science-muted);
+      line-height: 1.9;
+    }
+
+    .science-manifesto {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 35px;
+      padding: 40px;
+      margin-bottom: 65px;
+      background: var(--azul-profundo, #202B50);
+      color: white;
+      border-radius: 20px;
+    }
+
+    .science-manifesto h2 {
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .science-manifesto p {
+      line-height: 1.9;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .science-manifesto-art {
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 1px solid rgba(255,255,255,0.3);
+      color: var(--lilas, #DCD2EA);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .science-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 30px 0;
+    }
+
+    .science-search,
+    .science-filter {
+      min-height: 49px;
+      border: 1px solid var(--science-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      background: white;
+      color: var(--texto, #34364A);
+      font: inherit;
+    }
+
+    .science-search {
+      flex: 1 1 260px;
+    }
+
+    .science-filter {
+      min-width: 210px;
+    }
+
+    .science-search:focus,
+    .science-filter:focus {
+      outline: 2px solid var(--lavanda, #9276B8);
+      outline-offset: 3px;
+    }
+
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .science-card {
+      padding: 27px;
+      background: white;
+      border: 1px solid var(--science-border);
+      border-radius: 15px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .science-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lavanda, #9276B8);
+    }
+
+    .science-card[hidden] {
+      display: none;
+    }
+
+    .science-number {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--lavanda, #9276B8);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .science-card h3 {
+      margin-bottom: 12px;
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+    }
+
+    .science-card > p {
+      margin-bottom: 18px;
+      color: var(--science-muted);
+      line-height: 1.75;
+    }
+
+    .science-card details {
+      padding-top: 15px;
+      border-top: 1px solid var(--science-border);
+    }
+
+    .science-card summary {
+      cursor: pointer;
+      color: var(--azul-profundo, #202B50);
+      font-weight: 700;
+    }
+
+    .science-card details p {
+      margin-top: 13px;
+      color: var(--texto, #34364A);
+      line-height: 1.8;
+    }
+
+    .science-card details ul {
+      padding-left: 20px;
+      line-height: 1.9;
+    }
+
+    .science-empty {
+      display: none;
+      margin-top: 20px;
+      padding: 25px;
+      border-radius: 14px;
+      background: var(--lilas, #DCD2EA);
+      text-align: center;
+    }
+
+    .science-empty.visible {
+      display: block;
+    }
+
+    .science-section {
+      margin-top: 75px;
+    }
+
+    .science-section-title {
+      margin-bottom: 25px;
+    }
+
+    .science-section-title h2 {
+      margin-bottom: 10px;
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 500;
+    }
+
+    .science-section-title p {
+      max-width: 780px;
+      color: var(--science-muted);
+      line-height: 1.8;
+    }
+
+    .research-project {
+      padding: 40px;
+      border-radius: 20px;
+      background: var(--lilas, #DCD2EA);
+    }
+
+    .research-project h2 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .research-project > p {
+      max-width: 800px;
+      line-height: 1.85;
+    }
+
+    .research-project-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .research-item {
+      padding: 23px;
+      background: rgba(255,255,255,0.72);
+      border-radius: 13px;
+    }
+
+    .research-item h3 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.55rem;
+      margin-bottom: 9px;
+    }
+
+    .research-item p {
+      line-height: 1.75;
+      color: var(--texto, #34364A);
+    }
+
+    .research-label {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: white;
+      color: var(--azul-profundo, #202B50);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .science-method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .science-method {
+      padding: 25px;
+      background: var(--marfim, #FAF8F3);
+      border: 1px solid var(--science-border);
+      border-radius: 14px;
+    }
+
+    .science-method h3 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .science-method p {
+      color: var(--science-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .science-sources {
+      padding: 30px;
+      background: var(--marfim, #FAF8F3);
+      border-radius: 15px;
+    }
+
+    .science-sources ul {
+      padding-left: 22px;
+      line-height: 2.2;
+    }
+
+    .science-sources a {
+      color: var(--azul-claro, #35446D);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .science-note {
+      margin-top: 45px;
+      padding: 28px;
+      border-left: 4px solid var(--lavanda, #9276B8);
+      background: var(--marfim, #FAF8F3);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .science-note h2 {
+      color: var(--azul-profundo, #202B50);
+      font-family: var(--fonte-editorial, Georgia, serif);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .science-note p {
+      line-height: 1.8;
+    }
+
+    .science-updated {
+      margin-top: 30px;
+      color: var(--science-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .science-manifesto {
+        grid-template-columns: 1fr;
+        padding: 27px;
+      }
+
+      .science-manifesto-art {
+        min-height: 120px;
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,0.3);
+      }
+
+      .science-grid,
+      .research-project-inner,
+      .science-method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .research-project {
+        padding: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="44" height="44">
+        <span>ARTEMIS</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="saude-menstrual.html">Saúde menstrual</a>
+        <a href="condicoes.html">Condições ginecológicas</a>
+        <a href="cuidados-prevencao.html">Cuidados e prevenção</a>
+        <a href="ciencia.html" aria-current="page">Ciência</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="conteudo" class="science-page">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">ARTEMIS · Conhecer. Compreender. Cuidar.</p>
+        <h1>Ciência</h1>
+        <p>Pesquisa, conhecimento e inovação para ampliar a compreensão sobre a saúde feminina.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+
+        <div class="science-intro">
+          <p class="eyebrow">Conhecimento em movimento</p>
+          <h2>A ciência transforma perguntas em conhecimento.</h2>
+          <p>
+            A produção científica permite investigar fenômenos, compreender
+            condições de saúde, desenvolver tecnologias e questionar
+            conhecimentos estabelecidos. Nesta seção, a ARTEMIS reúne
+            diferentes caminhos de pesquisa e divulgação científica.
+          </p>
+        </div>
+
+        <section class="science-manifesto">
+          <div>
+            <p class="eyebrow" style="color: #DCD2EA;">Ciência · Tecnologia · Sociedade</p>
+            <h2>Pesquisar também é ampliar possibilidades.</h2>
+            <p>
+              A ciência contribui para identificar necessidades, compreender
+              desigualdades, desenvolver soluções e melhorar o acesso à
+              informação. Investigar a saúde feminina também significa
+              reconhecer questões historicamente pouco exploradas e
+              incentivar novas perguntas.
+            </p>
+          </div>
+
+          <div class="science-manifesto-art" aria-hidden="true">
+            Conhecer.<br>Investigar.<br>Descobrir.
+          </div>
+        </section>
+
+        <section aria-labelledby="science-topics-title">
+
+          <div class="science-intro">
+            <p class="eyebrow">Explore a ciência</p>
+            <h2 id="science-topics-title">Áreas de conhecimento</h2>
+            <p>
+              Conheça os diferentes campos que podem contribuir para
+              a pesquisa e a divulgação científica sobre saúde feminina.
+            </p>
+          </div>
+
+          <div class="science-tools">
+
+            <input
+              class="science-search"
+              type="search"
+              id="science-search"
+              placeholder="Pesquisar um tema..."
+              aria-label="Pesquisar áreas de conhecimento"
+            >
+
+            <select
+              class="science-filter"
+              id="science-filter"
+              aria-label="Filtrar áreas de conhecimento"
+            >
+              <option value="todos">Todas as categorias</option>
+              <option value="pesquisa">Pesquisa científica</option>
+              <option value="inovacao">Tecnologia e inovação</option>
+              <option value="sociedade">Ciência e sociedade</option>
+              <option value="producao">Produção e divulgação</option>
+            </select>
+
+          </div>
+
+          <div class="science-grid" id="science-grid">
+
+            <article class="science-card" data-categoria="pesquisa" data-termos="artigos estudos publicações revistas periódicos evidências">
+              <span class="science-number">01 · PRODUÇÃO CIENTÍFICA</span>
+              <h3>Artigos e estudos científicos</h3>
+              <p>
+                Explore pesquisas publicadas em periódicos científicos
+                e conheça como o conhecimento é produzido e divulgado.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Artigos científicos apresentam investigações, métodos,
+                  resultados e interpretações. Sua leitura exige atenção
+                  à pergunta de pesquisa, à metodologia, às limitações
+                  e às conclusões dos autores.
+                </p>
+                <ul>
+                  <li>Estudos observacionais e experimentais.</li>
+                  <li>Revisões sistemáticas e metanálises.</li>
+                  <li>Relatos e séries de casos.</li>
+                  <li>Publicações em periódicos científicos.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="pesquisa" data-termos="pesquisas recentes descobertas resultados avanços investigações atualizações">
+              <span class="science-number">02 · DESENVOLVIMENTO</span>
+              <h3>Pesquisas e descobertas</h3>
+              <p>
+                Acompanhe investigações e avanços que ampliam o conhecimento
+                sobre o organismo e a saúde feminina.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Novas pesquisas podem investigar mecanismos biológicos,
+                  fatores associados a doenças, formas de prevenção e
+                  possibilidades de cuidado. Um resultado isolado não
+                  representa necessariamente um consenso científico.
+                </p>
+                <p>
+                  A interpretação deve considerar a qualidade do estudo,
+                  a quantidade de evidências disponíveis e a possibilidade
+                  de reprodução dos resultados.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="inovacao" data-termos="tecnologia inovação aplicativos inteligência artificial dispositivos saúde digital dados">
+              <span class="science-number">03 · TRANSFORMAÇÃO DIGITAL</span>
+              <h3>Tecnologia e inovação</h3>
+              <p>
+                Conheça ferramentas e soluções tecnológicas aplicadas
+                à pesquisa e à promoção da saúde.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Tecnologias digitais podem contribuir para organização
+                  de informações, pesquisa, educação e desenvolvimento
+                  de ferramentas de apoio à saúde.
+                </p>
+                <ul>
+                  <li>Aplicativos e plataformas educativas.</li>
+                  <li>Inteligência artificial aplicada à pesquisa.</li>
+                  <li>Dispositivos e tecnologias de monitoramento.</li>
+                  <li>Privacidade, segurança e uso responsável de dados.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="sociedade" data-termos="estatísticas indicadores dados epidemiologia saúde pública pesquisas populacionais">
+              <span class="science-number">04 · EVIDÊNCIAS E DADOS</span>
+              <h3>Estatísticas e indicadores</h3>
+              <p>
+                Compreenda dados populacionais e indicadores utilizados
+                para estudar a saúde e as necessidades de diferentes grupos.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Indicadores ajudam a descrever situações de saúde,
+                  acompanhar tendências e orientar políticas públicas.
+                  Sua interpretação depende da população estudada,
+                  do período e dos métodos de coleta.
+                </p>
+                <ul>
+                  <li>Incidência e prevalência.</li>
+                  <li>Mortalidade e morbidade.</li>
+                  <li>Indicadores de acesso à saúde.</li>
+                  <li>Desigualdades e determinantes sociais.</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="sociedade" data-termos="história mulheres pesquisadoras cientistas história ciência medicina descobertas">
+              <span class="science-number">05 · HISTÓRIA DA CIÊNCIA</span>
+              <h3>Mulheres na ciência</h3>
+              <p>
+                Conheça trajetórias de pesquisadoras e a participação
+                das mulheres na construção do conhecimento científico.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  A história da ciência também é marcada por mulheres
+                  que contribuíram para diferentes áreas do conhecimento.
+                  Estudar essas trajetórias permite compreender avanços,
+                  obstáculos históricos e transformações na participação
+                  feminina na pesquisa.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="inovacao" data-termos="biotecnologia genética genômica biologia molecular reprodução medicina pesquisa">
+              <span class="science-number">06 · FRONTEIRAS CIENTÍFICAS</span>
+              <h3>Biologia e novas tecnologias</h3>
+              <p>
+                Explore campos como genética, biologia molecular,
+                biotecnologia e suas contribuições para a saúde.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Essas áreas investigam processos biológicos em diferentes
+                  escalas, desde moléculas até sistemas do organismo.
+                  Seus avanços podem contribuir para compreender mecanismos
+                  de doenças e desenvolver novas abordagens de pesquisa.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="producao" data-termos="análises textos autorais divulgação científica comunicação ciência interpretação">
+              <span class="science-number">07 · COMUNICAÇÃO</span>
+              <h3>Análises e textos científicos</h3>
+              <p>
+                Artigos explicativos e análises autorais que aproximam
+                a produção científica do público.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  A divulgação científica traduz conceitos e resultados
+                  de pesquisas para uma linguagem acessível, sem distorcer
+                  as evidências. Os textos autorais da ARTEMIS deverão
+                  distinguir interpretação, opinião e informação documentada.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="producao" data-termos="entrevistas pesquisadoras profissionais especialistas universidades laboratórios">
+              <span class="science-number">08 · DIÁLOGO CIENTÍFICO</span>
+              <h3>Entrevistas e pesquisadores</h3>
+              <p>
+                Conheça experiências, perspectivas e trajetórias de
+                pessoas envolvidas na pesquisa e na ciência.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Entrevistas podem aproximar o público de pesquisadoras,
+                  profissionais e instituições. As falas devem ser
+                  contextualizadas e identificadas, sem serem confundidas
+                  com recomendações médicas ou conclusões de estudos.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="sociedade" data-termos="eventos congressos seminários simpósios feiras científicas oportunidades">
+              <span class="science-number">09 · COMUNIDADE CIENTÍFICA</span>
+              <h3>Eventos e oportunidades</h3>
+              <p>
+                Descubra eventos, encontros acadêmicos e iniciativas
+                relacionadas à ciência e à saúde.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  Congressos, simpósios, seminários e feiras científicas
+                  são espaços de troca de conhecimento e apresentação
+                  de pesquisas. Informações sobre eventos deverão indicar
+                  organização, datas e condições de participação.
+                </p>
+              </details>
+            </article>
+
+            <article class="science-card" data-categoria="producao" data-termos="metodologia pesquisa método científico revisão literatura evidências">
+              <span class="science-number">10 · MÉTODO CIENTÍFICO</span>
+              <h3>Como a ciência é produzida</h3>
+              <p>
+                Entenda métodos de pesquisa, construção de hipóteses,
+                análise de dados e avaliação de evidências.
+              </p>
+              <details>
+                <summary>Saiba mais</summary>
+                <p>
+                  A pesquisa científica utiliza métodos sistemáticos
+                  para formular perguntas, reunir informações, analisar
+                  resultados e comunicar conclusões. A metodologia
+                  depende dos objetivos e da natureza de cada investigação.
+                </p>
+              </details>
+            </article>
+
+          </div>
+
+          <div class="science-empty" id="science-empty" role="status" aria-live="polite">
+            Nenhum conteúdo encontrado. Tente outra palavra ou categoria.
+          </div>
+
+        </section>
+
+        <section class="science-section" id="artemis-research">
+
+          <div class="research-project">
+
+            <p class="eyebrow">Pesquisa e desenvolvimento</p>
+
+            <h2>ARTEMIS Research</h2>
+
+            <p>
+              Um espaço dedicado aos projetos autorais da ARTEMIS,
+              iniciativas de investigação, desenvolvimento tecnológico
+              e produção de conhecimento. A proposta é aproximar ciência,
+              educação e inovação por meio de projetos documentados
+              e apresentados com transparência.
+            </p>
+
+            <div class="research-project-inner">
+
+              <article class="research-item">
+                <h3>Projetos de pesquisa</h3>
+                <p>
+                  Apresentação de perguntas de investigação, objetivos,
+                  métodos, etapas de desenvolvimento e resultados,
+                  quando disponíveis.
+                </p>
+                <span class="research-label">Projetos autorais</span>
+              </article>
+
+              <article class="research-item">
+                <h3>Desenvolvimento tecnológico</h3>
+                <p>
+                  Exploração de ferramentas digitais, protótipos
+                  e soluções educativas relacionadas à saúde feminina.
+                </p>
+                <span class="research-label">Ciência e tecnologia</span>
+              </article>
+
+              <article class="research-item">
+                <h3>Produção acadêmica</h3>
+                <p>
+                  Organização de resumos, relatórios, apresentações
+                  e materiais desenvolvidos no contexto de projetos
+                  científicos e educacionais.
+                </p>
+                <span class="research-label">Produção intelectual</span>
+              </article>
+
+              <article class="research-item">
+                <h3>Iniciativas educativas</h3>
+                <p>
+                  Ações de conscientização, divulgação científica
+                  e desenvolvimento de materiais informativos.
+                </p>
+                <span class="research-label">Educação científica</span>
+              </article>
+
+            </div>
+          </div>
+
+        </section>
+
+        <section class="science-section">
+
+          <div class="science-section-title">
+            <p class="eyebrow">Leitura crítica</p>
+            <h2>Como avaliar uma informação científica?</h2>
+            <p>
+              Nem toda informação apresentada como científica possui
+              o mesmo nível de confiabilidade. Observar alguns critérios
+              ajuda a interpretar pesquisas com responsabilidade.
+            </p>
+          </div>
+
+          <div class="science-method-grid">
+
+            <article class="science-method">
+              <h3>Origem</h3>
+              <p>
+                Identifique quem produziu o conteúdo, onde foi publicado
+                e se a instituição ou periódico possui credibilidade.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Metodologia</h3>
+              <p>
+                Observe como a pesquisa foi realizada, qual população
+                foi estudada e quais métodos foram utilizados.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Limitações</h3>
+              <p>
+                Toda pesquisa possui limitações. É importante considerar
+                o que os resultados permitem concluir e o que permanece
+                em investigação.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Data</h3>
+              <p>
+                Verifique a data de publicação e se existem pesquisas
+                posteriores que ampliaram ou modificaram o conhecimento.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Evidências</h3>
+              <p>
+                Uma conclusão científica deve ser interpretada em conjunto
+                com outras evidências, e não apenas a partir de um estudo isolado.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Conflitos de interesse</h3>
+              <p>
+                Verifique se os autores declararam vínculos ou interesses
+                que possam influenciar a produção ou interpretação dos resultados.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <section class="science-section">
+
+          <div class="science-section-title">
+            <p class="eyebrow">Transparência editorial</p>
+            <h2>Nem toda publicação é o mesmo tipo de evidência.</h2>
+            <p>
+              A ARTEMIS deverá identificar claramente a natureza dos
+              materiais apresentados, evitando misturar resultados
+              científicos, documentos institucionais e opiniões.
+            </p>
+          </div>
+
+          <div class="science-method-grid">
+
+            <article class="science-method">
+              <h3>Estudo publicado</h3>
+              <p>
+                Pesquisa divulgada em periódico ou publicação científica.
+                A existência de revisão por pares deve ser verificada
+                para cada publicação.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Preprint</h3>
+              <p>
+                Manuscrito disponibilizado publicamente antes da conclusão
+                do processo de revisão por pares, quando aplicável.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Relatório institucional</h3>
+              <p>
+                Documento produzido por organizações, órgãos públicos
+                ou instituições de pesquisa.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Texto autoral</h3>
+              <p>
+                Material de divulgação ou análise elaborado pela ARTEMIS,
+                com identificação de autoria e fontes consultadas.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Entrevista</h3>
+              <p>
+                Conteúdo baseado em uma conversa com uma pessoa identificada,
+                apresentado em seu contexto e com autorização adequada.
+              </p>
+            </article>
+
+            <article class="science-method">
+              <h3>Material educativo</h3>
+              <p>
+                Conteúdo elaborado para facilitar a compreensão de temas
+                científicos, com referências e limites claramente indicados.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <section class="science-section">
+
+          <div class="science-sources">
+
+            <p class="eyebrow">Bases e instituições</p>
+            <h2>Onde encontrar pesquisas e informações científicas?</h2>
+
+            <p>
+              Estas plataformas e instituições são pontos de partida
+              para pesquisas bibliográficas e consultas a documentos
+              científicos e institucionais.
+            </p>
+
+            <ul>
+              <li>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+                  PubMed
+                </a>
+                — literatura biomédica e científica.
+              </li>
+
+              <li>
+                <a href="https://www.scielo.br/" target="_blank" rel="noopener noreferrer">
+                  SciELO
+                </a>
+                — periódicos científicos de acesso aberto.
+              </li>
+
+              <li>
+                <a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener noreferrer">
+                  Cochrane Library
+                </a>
+                — revisões sistemáticas e evidências em saúde.
+              </li>
+
+              <li>
+                <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+                  Organização Mundial da Saúde
+                </a>
+                — publicações e documentos internacionais.
+              </li>
+
+              <li>
+                <a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener noreferrer">
+                  Ministério da Saúde
+                </a>
+                — políticas, dados e publicações nacionais.
+              </li>
+
+              <li>
+                <a href="https://www.paho.org/pt" target="_blank" rel="noopener noreferrer">
+                  Organização Pan-Americana da Saúde
+                </a>
+                — informações e pesquisas em saúde pública.
+              </li>
+            </ul>
+
+          </div>
+
+        </section>
+
+        <section class="science-note">
+          <p class="eyebrow">Compromisso ARTEMIS</p>
+          <h2>Ciência exige responsabilidade.</h2>
+          <p>
+            Os conteúdos desta seção devem apresentar fontes identificáveis,
+            datas de publicação ou atualização, natureza do material e
+            limitações relevantes. A ARTEMIS busca promover a divulgação
+            científica responsável, sem substituir a avaliação de
+            profissionais ou instituições especializadas.
+          </p>
+        </section>
+
+        <p class="science-updated">
+          Estrutura editorial da seção · ARTEMIS · Dezembro de 2026.
+          Conteúdos científicos específicos serão adicionados e revisados
+          conforme a disponibilidade de fontes.
+        </p>
+
+        <p style="margin-top: 35px;">
+          <a href="../index.html">← Voltar para a página inicial</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <a class="brand brand-footer" href="../index.html">
+        <img src="../assets/logo/artemis.svg" alt="" width="36" height="36">
+        <span>ARTEMIS</span>
+      </a>
+
+      <p>Conhecer. Compreender. Cuidar.</p>
+
+      <small>
+        © <span id="current-year"></span> ARTEMIS. Projeto educativo independente.
+      </small>
+
+    </div>
+  </footer>
+
+  <script>
+    const scienceSearch = document.getElementById("science-search");
+    const scienceFilter = document.getElementById("science-filter");
+    const scienceCards = document.querySelectorAll(".science-card[data-categoria]");
+    const scienceEmpty = document.getElementById("science-empty");
+
+    function filterScienceCards() {
+      const searchTerm = scienceSearch.value
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+
+      const selectedCategory = scienceFilter.value;
+
+      let visibleCards = 0;
+
+      scienceCards.forEach((card) => {
+        const title = card.querySelector("h3").textContent.toLocaleLowerCase("pt-BR");
+        const description = card.querySelector("p").textContent.toLocaleLowerCase("pt-BR");
+        const terms = (card.dataset.termos || "").toLocaleLowerCase("pt-BR");
+        const category = card.dataset.categoria;
+
+        const matchesSearch =
+          title.includes(searchTerm) ||
+          description.includes(searchTerm) ||
+          terms.includes(searchTerm);
+
+        const matchesCategory =
+          selectedCategory === "todos" ||
+          category === selectedCategory;
+
+        const shouldShow = matchesSearch && matchesCategory;
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleCards++;
+        }
+      });
+
+      scienceEmpty.classList.toggle("visible", visibleCards === 0);
+    }
+
+    scienceSearch.addEventListener("input", filterScienceCards);
+    scienceFilter.addEventListener("change", filterScienceCards);
+  </script>
+
+</body>
+</html>
